@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palestra del Risparmio – Educazione Finanziaria per Principianti</title>
+  <meta name="description" content="Guide, simulatori gratuiti e checklist per gestire lo stipendio, costruire il fondo di emergenza, investire con un PAC e capire quanto costa davvero un finanziamento." />
+  <meta name="theme-color" content="#020c24" />
+  <style>
+    /* ==========================================================================
+       1. VARIABILI DI DESIGN & PALETTE 3D "PALESTRA DEL RISPARMIO"
+       ========================================================================== */
+    :root {
+      --bg-gradient: linear-gradient(50deg, #020c24 0%, #062238 45%, #125852 75%, #2ea873 100%);
+      --card-bg: rgba(6, 20, 38, 0.64);
+      --surface-soft: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-glow: rgba(34, 197, 94, 0.42);
+      --border-gold: rgba(251, 191, 36, 0.4);
+
+      --green: #22C55E;
+      --green-light: #4ADE80;
+      --blue: #38BDF8;
+      --gold: #FBBF24;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-3d: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --max-w: 1120px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE (Ottimizzato per iframe Google Sites)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 68px 0;
+      scroll-margin-top: 76px;
+    }
+
+    /* ==========================================================================
+       3. ANIMAZIONI CSS 3D & SVG
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes floatDumbbell {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    @keyframes coinDrop {
+      0% { transform: translateY(-28px); opacity: 0; }
+      20% { opacity: 1; }
+      75% { transform: translateY(22px); opacity: 1; }
+      100% { transform: translateY(34px); opacity: 0; }
+    }
+
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.06); }
+    }
+
+    @keyframes drawLineLoop {
+      0% { stroke-dashoffset: 420; opacity: 0.3; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.2; }
+    }
+
+    @keyframes dotGlow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes shieldPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.55)); }
+    }
+
+    .anim-float { animation: floatSlow 4.5s ease-in-out infinite; }
+    .anim-dumbbell { animation: floatDumbbell 3.8s ease-in-out infinite; transform-origin: center; }
+    .anim-coin-1 { animation: coinDrop 2.6s ease-in infinite; }
+    .anim-coin-2 { animation: coinDrop 2.6s ease-in 0.85s infinite; }
+    .anim-coin-3 { animation: coinDrop 2.6s ease-in 1.7s infinite; }
+    .anim-bar { animation: barPulse 3.2s ease-in-out infinite; transform-origin: bottom; }
+    .anim-curve { stroke-dasharray: 420; animation: drawLineLoop 4.2s ease-in-out infinite; }
+    .anim-dot { animation: dotGlow 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-sparkle { animation: sparkle 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-shield { animation: shieldPulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    /* ==========================================================================
+       4. CARD GLASSMORPHISM & EFFETTO TILT 3D
+       ========================================================================== */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-3d);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 197, 94, 0.16);
+    }
+
+    /* ==========================================================================
+       5. NAVBAR STICKY
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(2, 12, 36, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-accent { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--green), #16a34a);
+      color: #02140a !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .menu-toggle {
+      display: none;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 20px;
+      background: rgba(2, 12, 36, 0.97);
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 10px 6px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ==========================================================================
+       6. COMPONENTI COMUNI (PULSANTI, INTESTAZIONI)
+       ========================================================================== */
+    .section-head {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 42px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      line-height: 1.18;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), #16a34a);
+      color: #03190c;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.32);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm { padding: 9px 16px; font-size: 0.86rem; }
+
+    /* ==========================================================================
+       7. HERO BANNER 3D (2 COLONNE)
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.13);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--green-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 45%, rgba(34, 197, 94, 0.18), rgba(2, 12, 36, 0.45) 70%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-visual .anim-sparkle { animation: none; }
+
+    .hero-comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .comparison-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      overflow: hidden;
+    }
+
+    .comparison-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      object-fit: cover;
+    }
+
+    .comparison-copy {
+      align-self: center;
+      padding: 20px;
+    }
+
+    .comparison-copy h2 {
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .comparison-copy p {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    /* ==========================================================================
+       8. I 3 PILASTRI DELL'ALLENAMENTO FINANZIARIO
+       ========================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar-icon-3d {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .pillar-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    /* ==========================================================================
+       9. SIMULATORE INTERATTIVO (SVG NATIVO)
+       ========================================================================== */
+    .sim-card { padding: 28px; }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.48fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sim-controls {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sim-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+    }
+
+    .sim-label { font-weight: 600; color: var(--text); }
+    .sim-val { font-weight: 800; color: var(--green-light); font-size: 0.96rem; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .sim-right { display: flex; flex-direction: column; gap: 16px; }
+
+    .sim-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sim-stat {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      border-left: 4px solid var(--blue);
+    }
+
+    .sim-stat.positive { border-left-color: var(--green); }
+    .sim-stat.gold { border-left-color: var(--gold); }
+
+    .sim-stat-label { font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; }
+    .sim-stat-val { font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+    .sim-stat.positive .sim-stat-val { color: var(--green-light); }
+    .sim-stat.gold .sim-stat-val { color: var(--gold); }
+
+    .sim-chart-wrap {
+      position: relative;
+      width: 100%;
+      background: rgba(2, 12, 36, 0.54);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    #growthSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .sim-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #020c24;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .sim-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sim-legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .sim-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .sim-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* ==========================================================================
+       10. SEZIONE "ARTICOLI DELLA REDAZIONE"
+       ========================================================================== */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .article-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-thumb {
+      width: 100%;
+      background: rgba(2, 12, 36, 0.6);
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+    }
+
+    .article-thumb svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 175px;
+    }
+
+    .article-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .article-cat {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .article-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .article-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    /* ==========================================================================
+       11. RISORSE GRATUITE & FOOTER
+       ========================================================================== */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .resource-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .resource-card h3 { font-size: 1.28rem; font-weight: 800; }
+    .resource-card p { font-size: 0.94rem; color: var(--muted); flex-grow: 1; }
+
+    footer {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(2, 12, 36, 0.78);
+      padding: 42px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .footer-disclaimer {
+      max-width: 780px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       12. MODALE LETTURA ARTICOLO COMPLETO
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 28, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #06182e;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .modal-art-visual {
+      background: rgba(2, 12, 36, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0 22px;
+    }
+
+    .modal-art-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 230px;
+    }
+
+    .modal-art-content h4 {
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin: 18px 0 8px;
+    }
+
+    .modal-art-content p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .modal-art-content ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.95rem;
+    }
+
+    .modal-art-content strong { color: var(--text); }
+
+    .highlight-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .pillars-grid,
+      .sim-grid,
+      .articles-grid,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 44px 0 36px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      section { padding: 48px 0; }
+      .sim-summary { grid-template-columns: 1fr; }
+      .sim-card, .modal-dialog { padding: 18px; }
+      .hero-comparison { grid-template-columns: 1fr; margin-top: 28px; }
+      .comparison-card { grid-template-columns: 1fr; }
+      .comparison-card img { height: 190px; min-height: 0; }
+    }
+
+    /* ==========================================================================
+       14. NOVITÀ: GRAFICA DINAMICA, FINANZIAMENTO, ARTICOLI ESTESI
+       ========================================================================== */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+    main, footer, .navbar { position: relative; z-index: 1; }
+    .navbar { position: sticky; z-index: 100; }
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 300; background: linear-gradient(90deg, var(--blue), var(--green), var(--gold)); box-shadow: 0 0 10px rgba(34,197,94,.7); }
+    .rv { opacity: 0; transform: translateY(22px); }
+    .rv.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+    .hero-visual { transition: transform .25s ease; transform-style: preserve-3d; }
+    .hero-visual::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.09) 50%, transparent 65%); background-size: 250% 100%; animation: sheen 6s ease-in-out infinite; }
+    @keyframes sheen { 0%,60%,100% { background-position: 160% 0; } 80% { background-position: -60% 0; } }
+    @keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .grow-bar { transform-box: fill-box; transform-origin: bottom; animation: growY .7s cubic-bezier(.2,.8,.2,1) both; }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 8px; }
+    .stat-big { text-align: center; padding: 22px 14px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .stat-big b { display: block; font-size: clamp(1.9rem,4vw,2.7rem); font-weight: 800; letter-spacing: -.03em; background: linear-gradient(90deg,var(--green-light),var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-big span { font-size: .88rem; color: var(--muted); }
+
+    .num-field { display: flex; align-items: center; background: rgba(255,255,255,.08); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+    .num-field:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+    .num-field input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; padding: 10px 12px; font: inherit; font-weight: 700; outline: 0; }
+    .num-field span { padding: 0 12px; color: var(--muted); font-weight: 700; font-size: .9rem; }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sim-summary.two { grid-template-columns: repeat(2,1fr); }
+    .sim-stat.red { border-left-color: #F87171; }
+    .sim-stat.red .sim-stat-val { color: #FCA5A5; }
+    .loan-extra { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px; }
+    .donut { width: 150px; height: 150px; transform: rotate(-90deg); }
+    .donut circle { fill: none; stroke-width: 22; transition: stroke-dasharray .8s cubic-bezier(.2,.8,.2,1), stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
+    .donut-wrap { position: relative; width: 150px; height: 150px; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: .72rem; color: var(--muted); }
+    .donut-center b { font-size: 1.25rem; color: var(--gold); }
+    .loan-verdict { font-size: .93rem; color: var(--muted); }
+    .loan-verdict strong { color: var(--text); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: .8rem; margin-top: 6px; }
+    .pill.ok { background: rgba(34,197,94,.18); color: var(--green-light); }
+    .pill.warn { background: rgba(251,191,36,.18); color: var(--gold); }
+    .pill.bad { background: rgba(248,113,113,.2); color: #FCA5A5; }
+    .tbl-wrap { overflow-x: auto; margin-top: 22px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .tbl-wrap table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 560px; }
+    .tbl-wrap th { text-align: right; padding: 11px 14px; background: rgba(255,255,255,.07); color: var(--gold); font-weight: 800; }
+    .tbl-wrap td { text-align: right; padding: 9px 14px; border-top: 1px solid rgba(255,255,255,.07); color: var(--muted); }
+    .tbl-wrap th:first-child, .tbl-wrap td:first-child { text-align: left; }
+    .tbl-wrap tr.tot td { color: var(--text); font-weight: 800; background: rgba(34,197,94,.08); }
+    .tbl-wrap tbody tr:hover td { background: rgba(255,255,255,.05); }
+
+    .key-nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 14px 0; }
+    .key-nums div { background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; font-size: .78rem; color: var(--muted); }
+    .key-nums b { display: block; font-size: 1.3rem; color: var(--green-light); }
+    .modal-art-content table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: .88rem; }
+    .modal-art-content th, .modal-art-content td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.1); text-align: right; color: var(--muted); }
+    .modal-art-content th { color: var(--gold); }
+    .modal-art-content th:first-child, .modal-art-content td:first-child { text-align: left; }
+    .modal-art-content a { color: var(--green-light); text-decoration: underline; font-weight: 700; }
+    .modal-art-content ol { padding-left: 22px; margin-bottom: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 7px; font-size: .95rem; }
+
+    @media (max-width: 980px) { .stats-strip, .key-nums { grid-template-columns: 1fr; } .loan-extra { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- ========================================================================
+       1. NAVBAR STICKY CON LOGO SVG 3D
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Palestra del Risparmio Home">
+        <!-- Logo SVG 3D: Salvadanaio + Manubrio di monete d'oro -->
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="logoPig" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FECDD3"/>
+              <stop offset="65%" stop-color="#FB7185"/>
+              <stop offset="100%" stop-color="#BE123C"/>
+            </radialGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+          <ellipse cx="29" cy="30" rx="17" ry="13" fill="url(#logoPig)"/>
+          <circle cx="44" cy="29" r="5" fill="#FDA4AF"/>
+          <circle cx="43" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="46" cy="28" r="1.1" fill="#881337"/>
+          <circle cx="36" cy="25" r="2" fill="#020c24"/>
+          <rect x="24" y="18" width="8" height="2.4" rx="1.2" fill="#881337"/>
+          <rect x="20" y="45" width="24" height="4" rx="2" fill="#94A3B8"/>
+          <circle cx="19" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <circle cx="45" cy="47" r="7.5" fill="url(#logoGold)" stroke="#78350F" stroke-width="1"/>
+          <text x="19" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+          <text x="45" y="50.5" text-anchor="middle" fill="#78350F" font-size="10" font-weight="900">€</text>
+        </svg>
+        <span>Palestra del <span class="brand-accent">Risparmio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="#home">Home</a>
+        <a href="#pilastri">I 3 Pilastri</a>
+        <a href="#simulatore">Simulatore</a>
+        <a href="#finanziamento">Finanziamento</a>
+        <a href="#articoli">Articoli</a>
+        <a href="#risorse">Risorse</a>
+        <a href="#simulatore" class="nav-cta">Inizia ora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Apri menu mobile" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#pilastri">I 3 Pilastri</a>
+      <a href="#simulatore">Simulatore</a>
+        <a href="#finanziamento">Finanziamento</a>
+      <a href="#articoli">Articoli</a>
+      <a href="#risorse">Risorse</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO BANNER 3D
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            Finanza personale senza paroloni
+          </div>
+          <h1>Allena i tuoi risparmi, <span>un passo alla volta.</span></h1>
+          <p class="hero-sub">
+            Palestra del Risparmio è il tuo spazio pratico per imparare a gestire lo stipendio, proteggere i tuoi soldi e costruire obiettivi finanziari, con guide semplici, esempi chiari e strumenti gratuiti pensati per chi parte da zero. Come per i muscoli, anche il benessere economico cresce con costanza: piccoli esercizi e versamenti regolari, ripetuti nel tempo, fanno la differenza.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulatore" class="btn btn-primary">Prova il Simulatore</a>
+            <a href="#articoli" class="btn btn-outline">Leggi gli Articoli</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ 100% Gratuito</span>
+            <span>✓ Zero gergo bancario</span>
+            <span>✓ Pensato per principianti</span>
+          </div>
+        </div>
+
+        <!-- SCENA 3D ANIMATA IN SVG NATIVO -->
+        <div class="hero-visual">
+          <svg viewBox="0 0 500 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrazione 3D Palestra del Risparmio">
+            <defs>
+              <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="45%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+              <linearGradient id="barGreenTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#86EFAC"/>
+                <stop offset="100%" stop-color="#22C55E"/>
+              </linearGradient>
+              <linearGradient id="barGreenFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22C55E"/>
+                <stop offset="100%" stop-color="#0F5132"/>
+              </linearGradient>
+              <radialGradient id="pigBody3D" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFE4E6"/>
+                <stop offset="55%" stop-color="#FB7185"/>
+                <stop offset="100%" stop-color="#9F1239"/>
+              </radialGradient>
+              <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <ellipse cx="250" cy="322" rx="195" ry="34" fill="rgba(2,12,36,0.55)" stroke="rgba(56,189,248,0.28)" stroke-width="1.5"/>
+
+            <g class="anim-bar">
+              <polygon points="310,295 338,283 338,225 310,237" fill="#166534"/>
+              <polygon points="282,283 310,295 310,237 282,225" fill="url(#barGreenFront)"/>
+              <polygon points="282,225 310,213 338,225 310,237" fill="url(#barGreenTop)"/>
+            </g>
+            <g class="anim-bar" style="animation-delay:0.4s;">
+              <polygon points="364,290 392,278 392,175 364,187" fill="#166534"/>
+              <polygon points="336,278 364,290 364,187 336,175" fill="url(#barGreenFront)"/>
+              <polygon points="336,175 364,163 392,175 364,187" fill="url(#barGreenTop)"/>
+            </g>
+            <g class="anim-bar" style="animation-delay:0.8s;">
+              <polygon points="418,285 446,273 446,115 418,127" fill="#14532D"/>
+              <polygon points="390,273 418,285 418,127 390,115" fill="url(#barGreenFront)"/>
+              <polygon points="390,115 418,103 446,115 418,127" fill="url(#barGreenTop)"/>
+            </g>
+
+            <path d="M275 215 Q340 165 424 85" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" filter="url(#glowSoft)"/>
+            <polygon points="432,76 414,82 426,95" fill="#FBBF24"/>
+
+            <g class="anim-coin-1">
+              <circle cx="176" cy="126" r="14" fill="url(#goldMetal)" stroke="#78350F" stroke-width="1.5"/>
+              <text x="176" y="131" text-anchor="middle" fill="#78350F" font-size="14" font-weight="900">€</text>
+            </g>
+            <g class="anim-coin-2">
+              <circle cx="192" cy="112" r="11" fill="url(#goldMetal)" stroke="#78350F" stroke-width="1.2"/>
+              <text x="192" y="116" text-anchor="middle" fill="#78350F" font-size="11" font-weight="900">€</text>
+            </g>
+
+            <g class="anim-float">
+              <rect x="132" y="268" width="18" height="28" rx="7" fill="#BE123C"/>
+              <rect x="206" y="268" width="18" height="28" rx="7" fill="#BE123C"/>
+              <ellipse cx="145" cy="182" rx="14" ry="18" transform="rotate(-22 145 182)" fill="#F43F5E"/>
+              <ellipse cx="178" cy="232" rx="68" ry="52" fill="url(#pigBody3D)"/>
+              <rect x="162" y="185" width="32" height="7" rx="3.5" fill="#4C0519"/>
+              <ellipse cx="242" cy="232" rx="18" ry="22" fill="#FDA4AF" stroke="#E11D48" stroke-width="1.5"/>
+              <ellipse cx="238" cy="229" rx="3.2" ry="5.5" fill="#881337"/>
+              <ellipse cx="248" cy="229" rx="3.2" ry="5.5" fill="#881337"/>
+              <circle cx="212" cy="216" r="5.5" fill="#020c24"/>
+              <circle cx="214" cy="214" r="2" fill="#FFFFFF"/>
+            </g>
+
+            <g class="anim-dumbbell">
+              <rect x="74" y="96" width="94" height="12" rx="6" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>
+              <ellipse cx="70" cy="102" rx="11" ry="28" fill="#B45309"/>
+              <ellipse cx="64" cy="102" rx="11" ry="28" fill="url(#goldMetal)" stroke="#78350F" stroke-width="1.2"/>
+              <text x="64" y="108" text-anchor="middle" fill="#78350F" font-size="16" font-weight="900">€</text>
+              <ellipse cx="172" cy="102" rx="11" ry="28" fill="#B45309"/>
+              <ellipse cx="166" cy="102" rx="11" ry="28" fill="url(#goldMetal)" stroke="#78350F" stroke-width="1.2"/>
+              <text x="166" y="108" text-anchor="middle" fill="#78350F" font-size="16" font-weight="900">€</text>
+            </g>
+
+            <circle cx="305" cy="95" r="3.5" fill="#FBBF24" class="anim-sparkle"/>
+            <circle cx="445" cy="62" r="4.5" fill="#4ADE80" class="anim-sparkle" style="animation-delay:0.7s;"/>
+            <circle cx="88" cy="162" r="3" fill="#38BDF8" class="anim-sparkle" style="animation-delay:1.2s;"/>
+          </svg>
+        </div>
+      </div>
+      <div class="container hero-comparison" aria-label="Il parallelo tra allenamento e risparmio">
+        <article class="glass-card comparison-card">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Attrezzatura in una palestra pronta per l'allenamento" loading="lazy" />
+          <div class="comparison-copy">
+            <h2>In palestra: progressi un allenamento alla volta</h2>
+            <p>La crescita muscolare richiede esercizio regolare, pazienza e recupero. Non arriva con una sola seduta: si costruisce ripetendo buone abitudini e aumentando gradualmente l'impegno.</p>
+          </div>
+        </article>
+        <article class="glass-card comparison-card">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Una persona pianifica il proprio budget con documenti e calcolatrice" loading="lazy" />
+          <div class="comparison-copy">
+            <h2>Nel risparmio: risultati versamento dopo versamento</h2>
+            <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. I 3 PILASTRI DELL'ALLENAMENTO FINANZIARIO
+         ====================================================================== -->
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-big rv"><b data-count="20" data-suf="%">0</b><span>del netto da destinare al risparmio</span></div>
+        <div class="stat-big rv"><b data-count="6" data-pre="3–">0</b><span>mesi di spese per il fondo di emergenza</span></div>
+        <div class="stat-big rv"><b data-count="100" data-suf=" €">0</b><span>al mese bastano per iniziare a investire</span></div>
+      </div>
+    </div>
+
+    <section id="pilastri">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Il Metodo Palestra del Risparmio</span>
+          <h2 class="section-title">I 3 Pilastri dell'Allenamento Finanziario</h2>
+          <p class="section-desc">Come in palestra, si parte dal riscaldamento per poi costruire resistenza e crescita duratura nel tempo.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card tilt-card pillar-card">
+            <div class="pillar-icon-3d">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <rect x="6" y="12" width="36" height="24" rx="6" fill="url(#goldMetal)" stroke="#78350F" stroke-width="1.5"/>
+                <rect x="6" y="18" width="36" height="5" fill="#78350F" opacity="0.45"/>
+                <circle cx="34" cy="29" r="3.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="pillar-tag">1. Riscaldamento</span>
+            <h3>Gestisci lo stipendio</h3>
+            <p>Imposta un budget realistico con la regola <strong>50/30/20</strong>: scopri dove finiscono i tuoi soldi ogni mese senza rinunciare a vivere.</p>
+          </article>
+
+          <article class="glass-card tilt-card pillar-card">
+            <div class="pillar-icon-3d">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 5L40 12V24C40 34 33 41 24 44C15 41 8 34 8 24V12L24 5Z" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="2.5"/>
+                <path d="M17 24L22 29L32 19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="pillar-tag">2. Resistenza</span>
+            <h3>Fondo di emergenza</h3>
+            <p>Costruisci il tuo cuscinetto di sicurezza (3–6 mesi di spese essenziali) per affrontare ogni imprevisto con serenità e zero debiti.</p>
+          </article>
+
+          <article class="glass-card tilt-card pillar-card">
+            <div class="pillar-icon-3d">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="28" width="8" height="14" rx="2" fill="#38BDF8"/>
+                <rect x="20" y="20" width="8" height="22" rx="2" fill="#22C55E"/>
+                <rect x="32" y="10" width="8" height="32" rx="2" fill="#FBBF24"/>
+                <path d="M9 22L22 14L36 6" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="pillar-tag">3. Crescita</span>
+            <h3>Piccoli investimenti</h3>
+            <p>Trasforma la costanza mensile nel tuo miglior alleato: scopri come anche <strong>50 € o 100 € al mese</strong> crescono grazie all'interesse composto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SIMULATORE INTERATTIVO (SVG NATIVO)
+         ====================================================================== -->
+    <section id="simulatore">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Attrezzo Interattivo</span>
+          <h2 class="section-title">Simulatore di Piccoli Investimenti</h2>
+          <p class="section-desc">Sposta i cursori e confronta in tempo reale la crescita dell'interesse composto con il semplice risparmio sul conto corrente.</p>
+        </div>
+
+        <div class="glass-card sim-card">
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="sim-field">
+                <div class="sim-label-row">
+                  <label class="sim-label" for="initial">Capitale iniziale</label>
+                  <span class="sim-val" id="val-initial">500 €</span>
+                </div>
+                <input type="range" id="initial" min="0" max="20000" step="500" value="500" />
+              </div>
+
+              <div class="sim-field">
+                <div class="sim-label-row">
+                  <label class="sim-label" for="monthly">Versamento mensile</label>
+                  <span class="sim-val" id="val-monthly">100 €</span>
+                </div>
+                <input type="range" id="monthly" min="25" max="1000" step="25" value="100" />
+              </div>
+
+              <div class="sim-field">
+                <div class="sim-label-row">
+                  <label class="sim-label" for="rate">Rendimento annuo medio</label>
+                  <span class="sim-val" id="val-rate">7,0%</span>
+                </div>
+                <input type="range" id="rate" min="0" max="12" step="0.5" value="7" />
+              </div>
+
+              <div class="sim-field">
+                <div class="sim-label-row">
+                  <label class="sim-label" for="years">Orizzonte temporale</label>
+                  <span class="sim-val" id="val-years">25 anni</span>
+                </div>
+                <input type="range" id="years" min="5" max="40" step="1" value="25" />
+              </div>
+            </div>
+
+            <div class="sim-right">
+              <div class="sim-summary">
+                <div class="sim-stat">
+                  <div class="sim-stat-label">Totale versato</div>
+                  <div class="sim-stat-val" id="res-versato">30.500 €</div>
+                </div>
+                <div class="sim-stat positive">
+                  <div class="sim-stat-label">Valore finale stimato</div>
+                  <div class="sim-stat-val" id="res-finale">83.870 €</div>
+                </div>
+                <div class="sim-stat gold">
+                  <div class="sim-stat-label">Guadagno da interessi</div>
+                  <div class="sim-stat-val" id="res-interessi">53.370 €</div>
+                </div>
+              </div>
+
+              <div class="sim-chart-wrap" id="chartWrap">
+                <svg id="growthSvg" viewBox="0 0 560 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafico crescita capitale nel tempo"></svg>
+                <div class="sim-tooltip" id="tooltip"></div>
+              </div>
+
+              <div class="sim-legend">
+                <div class="sim-legend-item">
+                  <span class="sim-dot" style="background: var(--green);"></span>
+                  <span>Capitale investito (interesse composto)</span>
+                </div>
+                <div class="sim-legend-item">
+                  <span class="sim-dot" style="background: var(--blue);"></span>
+                  <span>Solo risparmio (0%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-note">
+            * Simulazione a scopo esclusivamente educativo (al lordo di imposte, commissioni e inflazione). I rendimenti passati non garantiscono risultati futuri.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SEZIONE "ARTICOLI DELLA REDAZIONE"
+         ====================================================================== -->
+    <section id="finanziamento">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Secondo Attrezzo</span>
+          <h2 class="section-title">Simulatore del Costo del Finanziamento</h2>
+          <p class="section-desc">Inserisci importo, tasso e durata: scopri la rata, quanto paghi davvero in interessi e spese e come si distribuisce il costo anno per anno.</p>
+        </div>
+
+        <div class="glass-card sim-card">
+          <div class="sim-grid">
+            <div class="sim-controls">
+              <div class="sim-field">
+                <label class="sim-label" for="l-amt">Importo richiesto</label>
+                <div class="num-field"><input type="number" id="l-amt" value="15000" min="500" step="500" inputmode="decimal" /><span>€</span></div>
+              </div>
+              <div class="field-pair">
+                <div class="sim-field">
+                  <label class="sim-label" for="l-tan">Tasso annuo (TAN)</label>
+                  <div class="num-field"><input type="number" id="l-tan" value="7.5" min="0" max="40" step="0.1" inputmode="decimal" /><span>%</span></div>
+                </div>
+                <div class="sim-field">
+                  <label class="sim-label" for="l-mon">Durata</label>
+                  <div class="num-field"><input type="number" id="l-mon" value="60" min="6" max="360" step="6" inputmode="numeric" /><span>mesi</span></div>
+                </div>
+              </div>
+              <div class="field-pair">
+                <div class="sim-field">
+                  <label class="sim-label" for="l-fee">Spese di istruttoria</label>
+                  <div class="num-field"><input type="number" id="l-fee" value="200" min="0" step="10" inputmode="decimal" /><span>€</span></div>
+                </div>
+                <div class="sim-field">
+                  <label class="sim-label" for="l-ins">Costi mensili (incasso, polizza)</label>
+                  <div class="num-field"><input type="number" id="l-ins" value="3" min="0" step="1" inputmode="decimal" /><span>€/mese</span></div>
+                </div>
+              </div>
+              <div class="sim-field">
+                <label class="sim-label" for="l-inc">Reddito netto mensile (facoltativo)</label>
+                <div class="num-field"><input type="number" id="l-inc" value="1800" min="0" step="50" inputmode="decimal" /><span>€</span></div>
+              </div>
+            </div>
+
+            <div class="sim-right">
+              <div class="sim-summary two">
+                <div class="sim-stat positive"><div class="sim-stat-label">Rata mensile</div><div class="sim-stat-val" id="l-rata">–</div></div>
+                <div class="sim-stat gold"><div class="sim-stat-label">Interessi totali</div><div class="sim-stat-val" id="l-int">–</div></div>
+                <div class="sim-stat"><div class="sim-stat-label">Spese e costi accessori</div><div class="sim-stat-val" id="l-sp">–</div></div>
+                <div class="sim-stat red"><div class="sim-stat-label">Totale da restituire</div><div class="sim-stat-val" id="l-tot">–</div></div>
+              </div>
+
+              <div class="sim-chart-wrap">
+                <svg id="loanSvg" viewBox="0 0 560 250" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafico del costo del finanziamento anno per anno"></svg>
+              </div>
+              <div class="sim-legend">
+                <div class="sim-legend-item"><span class="sim-dot" style="background:#22C55E;"></span><span>Capitale restituito</span></div>
+                <div class="sim-legend-item"><span class="sim-dot" style="background:#FBBF24;"></span><span>Interessi</span></div>
+                <div class="sim-legend-item"><span class="sim-dot" style="background:#38BDF8;"></span><span>Spese e costi accessori</span></div>
+              </div>
+
+              <div class="loan-extra">
+                <div class="donut-wrap">
+                  <svg class="donut" viewBox="0 0 150 150" aria-hidden="true">
+                    <circle cx="75" cy="75" r="54" stroke="rgba(255,255,255,.08)" stroke-dasharray="339.3 339.3"/>
+                    <circle id="d0" cx="75" cy="75" r="54" stroke="#22C55E" stroke-dasharray="0 339.3"/>
+                    <circle id="d1" cx="75" cy="75" r="54" stroke="#FBBF24" stroke-dasharray="0 339.3"/>
+                    <circle id="d2" cx="75" cy="75" r="54" stroke="#38BDF8" stroke-dasharray="0 339.3"/>
+                  </svg>
+                  <div class="donut-center"><b id="l-extra">–</b>costo extra</div>
+                </div>
+                <div class="loan-verdict" id="l-verdict"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Anno</th><th>Totale versato</th><th>Quota capitale</th><th>Interessi</th><th>Spese</th><th>Debito residuo</th></tr></thead>
+              <tbody id="l-body"></tbody>
+            </table>
+          </div>
+          <div class="sim-note">
+            * Ammortamento "alla francese" (rata costante) con interessi mensili. Il TAEG è calcolato sul netto realmente ricevuto (importo meno istruttoria) includendo i costi mensili. Simulazione a scopo esclusivamente educativo: per le condizioni reali fai sempre riferimento al documento SECCI/IEBCC della banca.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="articoli">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Approfondimenti Animati</span>
+          <h2 class="section-title">Articoli della Redazione</h2>
+          <p class="section-desc">Guide approfondite con esempi numerici, errori da evitare e animazioni SVG per capire davvero come far lavorare i tuoi risparmi.</p>
+        </div>
+
+        <!-- Griglia popolata dinamicamente da ARTICOLI_REDAZIONE -->
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SEZIONE RISORSE GRATUITE
+         ====================================================================== -->
+    <section id="risorse">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Strumenti Pronti all'Uso</span>
+          <h2 class="section-title">Risorse Gratuite per iniziare oggi</h2>
+          <p class="section-desc">Scarica i nostri modelli gratuiti per mettere subito ordine nei tuoi conti in meno di 15 minuti.</p>
+        </div>
+
+        <div class="resources-grid">
+          <article class="glass-card tilt-card resource-card">
+            <span class="pillar-tag">PDF Gratuito</span>
+            <h3>Checklist dei 5 Passi</h3>
+            <p>La guida operativa in una pagina per passare dal caos delle spese mensili al tuo primo risparmio automatico senza stress.</p>
+            <div>
+              <!-- PERSONALIZZA QUI: sostituisci "#" con il link al tuo PDF su Google Drive -->
+              <a href="#risorse" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Scarica PDF gratis</a>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card resource-card">
+            <span class="pillar-tag">Google Sheets</span>
+            <h3>Foglio Budget Mensile</h3>
+            <p>Il foglio di calcolo già pronto con formule automatiche per tracciare entrate, spese fisse, tempo libero e quota di risparmio.</p>
+            <div>
+              <!-- PERSONALIZZA QUI: sostituisci "#" con il link al tuo Foglio Google Sheets -->
+              <a href="#risorse" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Apri Foglio Budget</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER & DISCLAIMER
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <span>Palestra del <span class="brand-accent">Risparmio</span> © 2026</span>
+      </div>
+      <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      <p class="footer-disclaimer">
+        <strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALE LETTURA ARTICOLO COMPLETO
+       ======================================================================== -->
+  <div class="modal-backdrop" id="readModal" role="dialog" aria-modal="true" aria-labelledby="readModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeReadModal" aria-label="Chiudi articolo">&times;</button>
+      <div class="article-meta" style="margin-bottom:8px;">
+        <span class="article-cat" id="readModalCat">Categoria</span>
+        <span id="readModalTime">4 min di lettura</span>
+      </div>
+      <h3 class="section-title" id="readModalTitle" style="font-size:1.55rem; padding-right:34px;">Titolo Articolo</h3>
+      <div class="modal-art-visual" id="readModalVisual"></div>
+      <div class="modal-art-content" id="readModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT COMPLETO (TILT 3D, SIMULATORE SVG, ARTICOLI & ANIMAZIONI 3D)
+       ======================================================================== -->
+  <script>
+    (function () {
+      /* ----------------------------------------------------------------------
+         1. MENU MOBILE
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          mobileMenu.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. EFFETTO TILT 3D LEGGERO SULLE CARD
+         ---------------------------------------------------------------------- */
+      function attachTilt(el) {
+        el.addEventListener("mousemove", function (e) {
+          const rect = el.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.transform = "";
+        });
+      }
+      document.querySelectorAll(".tilt-card").forEach(attachTilt);
+
+      /* ----------------------------------------------------------------------
+         3. LIBRERIA DI ILLUSTRAZIONI 3D SVG ANIMATE PER GLI ARTICOLI
+         ---------------------------------------------------------------------- */
+      function renderArticleAnim(type) {
+        if (type === "pac-steps") {
+          /* Animazione 3D PAC: Monete d'oro che scendono su un mercato ondulato */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D PAC e mediazione del prezzo">
+              <defs>
+                <linearGradient id="pacGold3D" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#B45309"/>
+                </linearGradient>
+              </defs>
+              <line x1="25" y1="175" x2="495" y2="175" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+              <line x1="25" y1="125" x2="495" y2="125" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+              <line x1="25" y1="75" x2="495" y2="75" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+
+              <line x1="35" y1="138" x2="485" y2="82" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="7 5"/>
+              <text x="485" y="72" text-anchor="end" fill="#4ADE80" font-size="11" font-weight="700">Prezzo medio stabile e crescente</text>
+
+              <path d="M35 128 Q95 72 155 148 T275 104 T395 138 T485 56" stroke="#38BDF8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+              <circle cx="155" cy="148" r="7" fill="#22C55E" class="anim-dot"/>
+              <text x="155" y="168" text-anchor="middle" fill="#4ADE80" font-size="10.5" font-weight="700">Compri a sconto</text>
+
+              <circle cx="275" cy="104" r="6" fill="#FBBF24" class="anim-dot" style="animation-delay:0.6s;"/>
+              <circle cx="395" cy="138" r="7" fill="#22C55E" class="anim-dot" style="animation-delay:1.2s;"/>
+              <text x="395" y="158" text-anchor="middle" fill="#4ADE80" font-size="10.5" font-weight="700">Compri a sconto</text>
+
+              <g class="anim-coin-1">
+                <circle cx="155" cy="56" r="13" fill="url(#pacGold3D)" stroke="#78350F" stroke-width="1.2"/>
+                <text x="155" y="61" text-anchor="middle" fill="#78350F" font-size="13" font-weight="900">€</text>
+              </g>
+              <g class="anim-coin-2">
+                <circle cx="275" cy="44" r="13" fill="url(#pacGold3D)" stroke="#78350F" stroke-width="1.2"/>
+                <text x="275" y="49" text-anchor="middle" fill="#78350F" font-size="13" font-weight="900">€</text>
+              </g>
+              <g class="anim-coin-3">
+                <circle cx="395" cy="56" r="13" fill="url(#pacGold3D)" stroke="#78350F" stroke-width="1.2"/>
+                <text x="395" y="61" text-anchor="middle" fill="#78350F" font-size="13" font-weight="900">€</text>
+              </g>
+            </svg>
+          `;
+        }
+
+        if (type === "compound-wave") {
+          /* Animazione 3D Interesse Composto: Colonne 3D + curva esponenziale */
+          return `
+            <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D interesse composto">
+              <line x1="30" y1="180" x2="490" y2="180" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+
+              <rect x="34" y="16" width="10" height="10" rx="2" fill="#38BDF8"/>
+              <text x="50" y="25" fill="#CBD5E1" font-size="11" font-weight="600">Capitale versato</text>
+              <rect x="34" y="34" width="10" height="10" rx="2" fill="#22C55E"/>
+              <text x="50" y="43" fill="#4ADE80" font-size="11" font-weight="700">Interessi composti</text>
+
+              <g class="anim-bar">
+                <rect x="64" y="156" width="44" height="24" rx="4" fill="#38BDF8"/>
+                <rect x="64" y="146" width="44" height="10" rx="3" fill="#22C55E"/>
+              </g>
+              <text x="86" y="196" text-anchor="middle" fill="#CBD5E1" font-size="10.5">5 anni</text>
+
+              <g class="anim-bar" style="animation-delay:0.25s;">
+                <rect x="148" y="138" width="44" height="42" rx="4" fill="#38BDF8"/>
+                <rect x="148" y="114" width="44" height="24" rx="3" fill="#22C55E"/>
+              </g>
+              <text x="170" y="196" text-anchor="middle" fill="#CBD5E1" font-size="10.5">10 anni</text>
+
+              <g class="anim-bar" style="animation-delay:0.5s;">
+                <rect x="232" y="116" width="44" height="64" rx="4" fill="#38BDF8"/>
+                <rect x="232" y="68" width="44" height="48" rx="3" fill="#22C55E"/>
+              </g>
+              <text x="254" y="196" text-anchor="middle" fill="#CBD5E1" font-size="10.5">20 anni</text>
+
+              <g class="anim-bar" style="animation-delay:0.75s;">
+                <rect x="316" y="96" width="44" height="84" rx="4" fill="#38BDF8"/>
+                <rect x="316" y="28" width="44" height="68" rx="4" fill="#22C55E"/>
+              </g>
+              <text x="338" y="196" text-anchor="middle" fill="#4ADE80" font-size="11" font-weight="700">30 anni</text>
+
+              <g class="anim-bar" style="animation-delay:1s;">
+                <rect x="400" y="84" width="44" height="96" rx="4" fill="#38BDF8"/>
+                <rect x="400" y="14" width="44" height="70" rx="4" fill="#22C55E"/>
+              </g>
+              <text x="422" y="196" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="800">35 anni</text>
+
+              <path d="M86 144 Q190 124 275 68 T422 14" stroke="#FBBF24" stroke-width="3.2" fill="none" stroke-linecap="round" class="anim-curve"/>
+
+              <circle cx="338" cy="22" r="4" fill="#FBBF24" class="anim-sparkle"/>
+              <circle cx="422" cy="14" r="5" fill="#FDE68A" class="anim-sparkle" style="animation-delay:0.6s;"/>
+              <circle cx="456" cy="36" r="3.5" fill="#4ADE80" class="anim-sparkle" style="animation-delay:1.1s;"/>
+            </svg>
+          `;
+        }
+
+        /* Animazione 3D Fondo di Emergenza ("emergency-shield"): Scudo 3D + salvadanaio + barra riserva */
+        return `
+          <svg viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animazione 3D fondo di emergenza">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#22C55E"/>
+              </linearGradient>
+              <radialGradient id="shieldPig" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFE4E6"/>
+                <stop offset="60%" stop-color="#FB7185"/>
+                <stop offset="100%" stop-color="#9F1239"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="260" cy="182" rx="185" ry="16" fill="rgba(2,12,36,0.5)"/>
+
+            <!-- Salvadanaio 3D a sinistra -->
+            <g class="anim-float">
+              <ellipse cx="140" cy="122" rx="54" ry="38" fill="url(#shieldPig)"/>
+              <ellipse cx="192" cy="122" rx="13" ry="16" fill="#FDA4AF"/>
+              <circle cx="166" cy="111" r="4.5" fill="#020c24"/>
+              <rect x="128" y="88" width="24" height="5.5" rx="2.7" fill="#881337"/>
+            </g>
+
+            <!-- Scudo protettivo 3D centrale animato -->
+            <g class="anim-shield">
+              <path d="M260 36L304 54V98C304 130 285 152 260 162C235 152 216 130 216 98V54L260 36Z" fill="rgba(56,189,248,0.18)" stroke="url(#shieldGrad)" stroke-width="3.5"/>
+              <path d="M242 99L255 112L280 86" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Indicatore riserva 3–6 mesi a destra -->
+            <g class="anim-bar">
+              <rect x="348" y="64" width="128" height="96" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
+              <text x="412" y="88" text-anchor="middle" fill="#FBBF24" font-size="11" font-weight="800">SCUDO ANTI-IMPREVISTI</text>
+              <rect x="366" y="102" width="92" height="12" rx="6" fill="rgba(255,255,255,0.12)"/>
+              <rect x="366" y="102" width="76" height="12" rx="6" fill="#22C55E"/>
+              <text x="412" y="134" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">3–6 mesi di spese al sicuro</text>
+            </g>
+          </svg>
+        `;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. ARTICOLI DELLA REDAZIONE
+         ---------------------------------------------------------------------- */
+      /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
+      const ARTICOLI_REDAZIONE = [
+        {
+          id: "pac-spiegato-semplice",
+          badge: "Basi & PAC",
+          readTime: "8 min di lettura",
+          title: "Cos'è un PAC spiegato semplice",
+          excerpt: "Scopri come funziona il metodo più usato dai principianti per investire piccole somme ogni mese senza dover indovinare il momento perfetto.",
+          animType: "pac-steps",
+          paragraphs: [
+            "Un <strong>PAC (Piano di Accumulo del Capitale)</strong> è semplicemente un modo ordinato e automatico per investire una piccola cifra a intervalli regolari — di solito ogni mese — invece di mettere tutto in una volta sola.",
+            "Il grande vantaggio per chi parte da zero è che non devi preoccuparti di azzeccare il momento perfetto in cui i mercati sono bassi: il versamento parte da solo, mese dopo mese, trasformando l'abitudine in metodo.",
+            "Quando le quotazioni scendono, con la stessa quota mensile acquisti più unità 'a sconto'; quando salgono, il valore complessivo delle quote già accumulate cresce. Con il tempo questo meccanismo aiuta a smussare l'emotività e a costruire costanza."
+          ]
+        },
+        {
+          id: "pac-interesse-composto",
+          badge: "Crescita & Futuro",
+          readTime: "9 min di lettura",
+          title: "Il PAC e la magia dell'interesse composto",
+          excerpt: "Perché iniziare presto con 100 € al mese batte versare cifre molto più alte tardi: i numeri concreti dell'effetto palla di neve.",
+          animType: "compound-wave",
+          paragraphs: [
+            "L'<strong>interesse composto</strong> entra in gioco quando i guadagni generati dal tuo capitale non vengono prelevati, ma restano investiti e iniziano a produrre a loro volta nuovi rendimenti.",
+            "Abbinato a un PAC mensile, crea un effetto 'palla di neve': all'inizio la differenza rispetto al semplice risparmio sul conto sembra contenuta, ma col passare degli anni la curva accelera perché gli interessi lavorano su una base sempre più ampia.",
+            "Per questo, nella finanza personale, il tempo è spesso più potente della cifra iniziale: iniziare oggi con 50 € o 100 € al mese ti dà anni preziosi di capitalizzazione."
+          ]
+        },
+        {
+          id: "fondo-emergenza-scudo",
+          badge: "Sicurezza",
+          readTime: "8 min di lettura",
+          title: "Il fondo di emergenza: il tuo scudo anti-imprevisti",
+          excerpt: "Perché mettere da parte 3–6 mesi di spese essenziali viene prima di qualsiasi investimento e ti protegge da debiti e decisioni affrettate.",
+          animType: "emergency-shield",
+          paragraphs: [
+            "Prima di pensare a far crescere i risparmi nel lungo periodo, serve una base solida: il <strong>fondo di emergenza</strong> è una riserva di liquidità facilmente accessibile pensata solo per imprevisti reali, come una riparazione urgente, una spesa medica o un cambio di lavoro.",
+            "Una regola pratica per chi inizia è puntare a coprire tra <strong>3 e 6 mesi di spese essenziali</strong> (affitto/mutuo, bollette, spesa alimentare, trasporti), costruendola a piccoli passi ogni mese.",
+            "Avere questo cuscinetto ti evita di dover vendere investimenti in un momento sfavorevole o di ricorrere a finanziamenti costosi quando capita un imprevisto."
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         5. RENDER GRIGLIA ARTICOLI & MODALE DI LETTURA
+         ---------------------------------------------------------------------- */
+      const articlesGrid = document.getElementById("articlesGrid");
+      const readModal = document.getElementById("readModal");
+      const readModalCat = document.getElementById("readModalCat");
+      const readModalTime = document.getElementById("readModalTime");
+      const readModalTitle = document.getElementById("readModalTitle");
+      const readModalVisual = document.getElementById("readModalVisual");
+      const readModalContent = document.getElementById("readModalContent");
+
+      const EXTRA = {
+        "pac-spiegato-semplice": `
+          <h4>Un esempio con i numeri</h4>
+          <p>Immagina di investire <strong>100 € al mese</strong> in uno strumento il cui prezzo oscilla. Ecco cosa succede in tre mesi:</p>
+          <table><thead><tr><th>Mese</th><th>Prezzo quota</th><th>Quote acquistate</th></tr></thead><tbody>
+            <tr><td>1</td><td>10,00 €</td><td>10,00</td></tr>
+            <tr><td>2</td><td>8,00 €</td><td>12,50</td></tr>
+            <tr><td>3</td><td>12,00 €</td><td>8,33</td></tr>
+            <tr><td><strong>Totale</strong></td><td><strong>300 € investiti</strong></td><td><strong>30,83</strong></td></tr></tbody></table>
+          <p>Il tuo prezzo medio di carico è circa <strong>9,73 €</strong>, inferiore alla media aritmetica dei prezzi (10 €): quando il prezzo scende compri più quote. A 12 € il tuo capitale vale circa 370 €.</p>
+          <h4>Cosa serve per iniziare</h4>
+          <ul>
+            <li><strong>Un fondo di emergenza già formato</strong>: il PAC è per soldi che non ti serviranno a breve.</li>
+            <li><strong>Un conto titoli o una piattaforma</strong> con costi bassi e versamenti ricorrenti automatici.</li>
+            <li><strong>Uno strumento diversificato</strong> (ad esempio un fondo o ETF che replica un ampio indice), per non dipendere da una sola azienda o settore.</li>
+            <li><strong>Un importo sostenibile e una data fissa</strong>, meglio se subito dopo l'accredito dello stipendio.</li>
+          </ul>
+          <h4>Gli errori più comuni</h4>
+          <ul>
+            <li>Interrompere il piano quando i mercati scendono: è proprio lì che il PAC compra a sconto.</li>
+            <li>Ignorare commissioni e costi annui: su orizzonti lunghi pesano molto.</li>
+            <li>Scegliere strumenti troppo concentrati o che non si capiscono.</li>
+            <li>Versare cifre che mettono sotto pressione il budget mensile.</li>
+          </ul>
+          <div class="highlight-box"><strong>Limiti da conoscere:</strong> il PAC non garantisce rendimenti né protegge dalle perdite. Se i mercati salgono in modo costante, investire tutto subito avrebbe reso di più. Il suo vero pregio è la disciplina, adatta a orizzonti di almeno 5–10 anni.</div>`,
+
+        "pac-interesse-composto": `
+          <h4>La formula, senza paura</h4>
+          <p>Il capitale dopo <em>t</em> anni è <strong>C × (1 + r)<sup>t</sup></strong>, dove <em>r</em> è il rendimento annuo. Non serve calcolarla a mano: il simulatore qui sopra lo fa per te. Con 500 € iniziali, 100 € al mese e il 7% annuo, dopo 25 anni arrivi a circa <strong>83.900 €</strong> versandone solo 30.500.</p>
+          <div class="key-nums">
+            <div><b>72 ÷ r</b>anni per raddoppiare il capitale (regola del 72)</div>
+            <div><b>12 anni</b>per raddoppiare al 6% annuo</div>
+            <div><b>≈ 2×</b>l'effetto di 10 anni di anticipo</div>
+          </div>
+          <h4>Chi parte prima vince</h4>
+          <p>Con un rendimento ipotetico del 6% annuo costante e 100 € al mese, chi parte a 25 anni e versa fino ai 65 accumula circa <strong>199.000 €</strong> (48.000 € versati). Chi parte a 35 e versa per 30 anni arriva a circa <strong>100.000 €</strong> (36.000 € versati). Dieci anni di anticipo, con soli 12.000 € in più di versamenti, raddoppiano il risultato.</p>
+          <h4>I tre nemici dell'effetto palla di neve</h4>
+          <ul>
+            <li><strong>I costi:</strong> un costo annuo più alto di un punto percentuale (ad esempio 6% netto al posto del 7%) può ridurre il capitale finale di quasi il 18% su 30 anni.</li>
+            <li><strong>L'inflazione:</strong> riduce il potere d'acquisto. Un 7% nominale con inflazione al 2% vale circa 5% reale.</li>
+            <li><strong>Le interruzioni:</strong> fermare i versamenti nei momenti di calo spezza la capitalizzazione.</li>
+          </ul>
+          <h4>Il rovescio della medaglia</h4>
+          <p>L'interesse composto lavora anche contro di te quando sei tu a dover pagare: sui debiti a tasso alto gli interessi si sommano al capitale. Per questo, prima di investire, conviene estinguere i debiti più cari: confronta quanto ti costano con il <a href="#finanziamento" onclick="document.getElementById('readModal').classList.remove('open')">simulatore del finanziamento</a>.</p>
+          <div class="highlight-box"><strong>Ricorda:</strong> i rendimenti usati negli esempi sono ipotetici, costanti e al lordo di tasse. I mercati reali oscillano e i risultati passati non garantiscono quelli futuri.</div>`,
+
+        "fondo-emergenza-scudo": `
+          <h4>Quanto devi accantonare: un esempio</h4>
+          <table><thead><tr><th>Spesa essenziale</th><th>Importo mensile</th></tr></thead><tbody>
+            <tr><td>Affitto o rata del mutuo</td><td>600 €</td></tr>
+            <tr><td>Bollette</td><td>120 €</td></tr>
+            <tr><td>Spesa alimentare</td><td>300 €</td></tr>
+            <tr><td>Trasporti</td><td>80 €</td></tr>
+            <tr><td>Assicurazioni e rate</td><td>100 €</td></tr>
+            <tr><td><strong>Totale</strong></td><td><strong>1.200 €</strong></td></tr></tbody></table>
+          <p>Con queste spese il tuo obiettivo è <strong>3.600 €</strong> (3 mesi) fino a <strong>7.200 €</strong> (6 mesi).</p>
+          <h4>Tre o sei mesi? Dipende da te</h4>
+          <ul>
+            <li><strong>3 mesi:</strong> lavoro dipendente stabile, nessuna persona a carico, spese contenute.</li>
+            <li><strong>6 mesi o più:</strong> lavoro autonomo o reddito variabile, famiglia con un solo stipendio, settore instabile.</li>
+          </ul>
+          <h4>Dove tenerlo</h4>
+          <p>Il fondo deve essere <strong>disponibile in pochi giorni, senza vincoli e senza rischio di perdita</strong>: un conto di risparmio o un conto deposito svincolato, separato dal conto corrente per non spenderlo per errore. Non è un investimento: il suo rendimento è la tranquillità. In Europa i depositi sono tutelati dal sistema di garanzia fino a 100.000 € per depositante e per banca.</p>
+          <h4>Cos'è (e cosa non è) un'emergenza</h4>
+          <ul>
+            <li><strong>Sì:</strong> riparazione urgente dell'auto o della casa, spese mediche, perdita del lavoro.</li>
+            <li><strong>No:</strong> saldi, vacanze, regali, upgrade del telefono: per questi servono obiettivi di risparmio dedicati.</li>
+          </ul>
+          <h4>Il piano in tre tappe</h4>
+          <ol>
+            <li><strong>Mini-fondo da 1.000 €:</strong> copre la maggior parte dei piccoli imprevisti.</li>
+            <li><strong>Un mese di spese essenziali</strong>, poi tre: automatizza un bonifico fisso.</li>
+            <li><strong>Obiettivo finale</strong>: con 100 € al mese arrivi a 3.600 € in tre anni; con 200 € in meno di due.</li>
+          </ol>
+          <p>Se usi il fondo, il primo obiettivo successivo è <strong>ricostituirlo</strong>. Senza questo cuscinetto, un imprevisto può costringerti a un prestito: prima di firmare, verifica quanto costa davvero con il <a href="#finanziamento" onclick="document.getElementById('readModal').classList.remove('open')">simulatore del finanziamento</a>.</p>`
+      };
+
+      function buildArticleHtml(art) {
+        const paras = (art.paragraphs || [])
+          .map(function (p) { return "<p>" + p + "</p>"; })
+          .join("");
+        return (
+          paras + (EXTRA[art.id] || "") +
+          '<div class="highlight-box"><strong>Promemoria educativo:</strong> i contenuti de La Palestra del Risparmio hanno scopo formativo e non costituiscono consulenza finanziaria personalizzata.</div>'
+        );
+      }
+
+      function renderArticles() {
+        articlesGrid.innerHTML = "";
+        ARTICOLI_REDAZIONE.forEach(function (art, index) {
+          const card = document.createElement("article");
+          card.className = "glass-card tilt-card article-card";
+          card.innerHTML = `
+            <div class="article-thumb">${renderArticleAnim(art.animType)}</div>
+            <div class="article-body">
+              <div class="article-meta">
+                <span class="article-cat">${art.badge}</span>
+                <span>${art.readTime || "3 min di lettura"}</span>
+              </div>
+              <h3>${art.title}</h3>
+              <p>${art.excerpt}</p>
+              <div>
+                <button class="btn btn-primary btn-sm" data-read-idx="${index}">Leggi l'articolo →</button>
+              </div>
+            </div>
+          `;
+          articlesGrid.appendChild(card);
+          attachTilt(card);
+        });
+
+        articlesGrid.querySelectorAll("[data-read-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const art = ARTICOLI_REDAZIONE[Number(btn.getAttribute("data-read-idx"))];
+            if (!art) return;
+            readModalCat.textContent = art.badge;
+            readModalTime.textContent = art.readTime || "3 min di lettura";
+            readModalTitle.textContent = art.title;
+            readModalVisual.innerHTML = renderArticleAnim(art.animType);
+            readModalContent.innerHTML = buildArticleHtml(art);
+            readModal.classList.add("open");
+          });
+        });
+      }
+
+      renderArticles();
+
+      document.getElementById("closeReadModal").addEventListener("click", function () {
+        readModal.classList.remove("open");
+      });
+      readModal.addEventListener("click", function (e) {
+        if (e.target === readModal) readModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") readModal.classList.remove("open");
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SIMULATORE INTERATTIVO (SVG NATIVO)
+         ---------------------------------------------------------------------- */
+      const elInitial = document.getElementById("initial");
+      const elMonthly = document.getElementById("monthly");
+      const elRate = document.getElementById("rate");
+      const elYears = document.getElementById("years");
+
+      const lblInitial = document.getElementById("val-initial");
+      const lblMonthly = document.getElementById("val-monthly");
+      const lblRate = document.getElementById("val-rate");
+      const lblYears = document.getElementById("val-years");
+
+      const resVersato = document.getElementById("res-versato");
+      const resFinale = document.getElementById("res-finale");
+      const resInteressi = document.getElementById("res-interessi");
+
+      const svg = document.getElementById("growthSvg");
+      const wrap = document.getElementById("chartWrap");
+      const tooltip = document.getElementById("tooltip");
+
+      const W = 560, H = 250;
+      const padL = 58, padR = 16, padT = 16, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      let chartData = [];
+      let currentMaxY = 1;
+
+      function fmtEuro(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+      }
+
+      function fmtCompact(n) {
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(".", ",") + " M€";
+        if (n >= 1000) return Math.round(n / 1000) + "k €";
+        return Math.round(n) + " €";
+      }
+
+      function xFor(idx) {
+        return padL + (idx / Math.max(1, chartData.length - 1)) * plotW;
+      }
+
+      function yFor(val) {
+        return padT + plotH * (1 - val / currentMaxY);
+      }
+
+      function renderChart() {
+        const initial = Number(elInitial.value);
+        const monthly = Number(elMonthly.value);
+        const rate = Number(elRate.value);
+        const years = Number(elYears.value);
+
+        lblInitial.textContent = fmtEuro(initial);
+        lblMonthly.textContent = fmtEuro(monthly);
+        lblRate.textContent = rate.toFixed(1).replace(".", ",") + "%";
+        lblYears.textContent = years + (years === 1 ? " anno" : " anni");
+
+        const data = [];
+        const rMonthly = rate / 100 / 12;
+
+        for (let t = 0; t <= years; t++) {
+          const months = t * 12;
+          const versato = initial + monthly * months;
+          let investito = versato;
+          if (rate > 0 && months > 0) {
+            investito =
+              initial * Math.pow(1 + rMonthly, months) +
+              monthly * ((Math.pow(1 + rMonthly, months) - 1) / rMonthly);
+          }
+          data.push({ year: t, versato: versato, investito: investito });
+        }
+
+        chartData = data;
+        const last = data[data.length - 1];
+        resVersato.textContent = fmtEuro(last.versato);
+        resFinale.textContent = fmtEuro(last.investito);
+        resInteressi.textContent = fmtEuro(Math.max(0, last.investito - last.versato));
+
+        const maxVal = Math.max(1000, last.investito, last.versato);
+        currentMaxY = maxVal * 1.1;
+
+        let gridHtml = "";
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const ratio = i / ticks;
+          const y = (padT + plotH * (1 - ratio)).toFixed(1);
+          gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />`;
+          gridHtml += `<text x="${padL - 8}" y="${y}" fill="#CBD5E1" font-size="11" text-anchor="end" dominant-baseline="middle">${fmtCompact(currentMaxY * ratio)}</text>`;
+        }
+
+        let xLabelsHtml = "";
+        const maxYear = data.length - 1;
+        const stepX = maxYear <= 10 ? 2 : maxYear <= 25 ? 5 : 10;
+        for (let t = 0; t <= maxYear; t += stepX) {
+          xLabelsHtml += `<text x="${xFor(t).toFixed(1)}" y="${H - 8}" fill="#CBD5E1" font-size="11" text-anchor="middle">${t}a</text>`;
+        }
+        if (maxYear % stepX !== 0) {
+          xLabelsHtml += `<text x="${xFor(maxYear).toFixed(1)}" y="${H - 8}" fill="#CBD5E1" font-size="11" text-anchor="middle">${maxYear}a</text>`;
+        }
+
+        const invPoints = data.map((d, i) => `${xFor(i).toFixed(1)},${yFor(d.investito).toFixed(1)}`);
+        const savPoints = data.map((d, i) => `${xFor(i).toFixed(1)},${yFor(d.versato).toFixed(1)}`);
+
+        const areaPath =
+          `M ${invPoints[0]} ` +
+          invPoints.slice(1).map((p) => `L ${p}`).join(" ") +
+          ` L ${xFor(maxYear).toFixed(1)},${(padT + plotH).toFixed(1)}` +
+          ` L ${xFor(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22C55E" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#22C55E" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${xLabelsHtml}
+          <path d="${areaPath}" fill="url(#areaGrad)" />
+          <polyline points="${savPoints.join(" ")}" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="6,4" />
+          <polyline points="${invPoints.join(" ")}" fill="none" stroke="#22C55E" stroke-width="3" stroke-linejoin="round" />
+          <g id="hoverGroup" style="display:none;">
+            <line id="hLine" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+            <circle id="hDotInv" cx="0" cy="0" r="5" fill="#22C55E" stroke="#FFFFFF" stroke-width="1.5" />
+            <circle id="hDotSav" cx="0" cy="0" r="4" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5" />
+          </g>
+        `;
+      }
+
+      function handlePointer(clientX) {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !chartData.length) return;
+
+        const svgX = ((clientX - rect.left) / rect.width) * W;
+        const relX = svgX - padL;
+        const hoverGroup = document.getElementById("hoverGroup");
+
+        if (relX < 0 || relX > plotW) {
+          if (hoverGroup) hoverGroup.style.display = "none";
+          tooltip.style.opacity = "0";
+          return;
+        }
+
+        const idx = Math.round((relX / plotW) * (chartData.length - 1));
+        const d = chartData[idx];
+        const x = xFor(idx);
+        const yInv = yFor(d.investito);
+        const ySav = yFor(d.versato);
+
+        if (hoverGroup) {
+          hoverGroup.style.display = "block";
+          document.getElementById("hLine").setAttribute("x1", x);
+          document.getElementById("hLine").setAttribute("x2", x);
+          document.getElementById("hDotInv").setAttribute("cx", x);
+          document.getElementById("hDotInv").setAttribute("cy", yInv);
+          document.getElementById("hDotSav").setAttribute("cx", x);
+          document.getElementById("hDotSav").setAttribute("cy", ySav);
+        }
+
+        tooltip.innerHTML =
+          `<strong>Anno ${d.year}</strong><br>` +
+          `Investito: ${fmtEuro(d.investito)}<br>` +
+          `Risparmiato: ${fmtEuro(d.versato)}`;
+
+        const wrapRect = wrap.getBoundingClientRect();
+        let left = clientX - wrapRect.left + 12;
+        if (left + 155 > wrapRect.width) {
+          left = clientX - wrapRect.left - 160;
+        }
+        tooltip.style.left = Math.max(8, left) + "px";
+        tooltip.style.top = "14px";
+        tooltip.style.opacity = "1";
+      }
+
+      svg.addEventListener("mousemove", function (e) { handlePointer(e.clientX); });
+      svg.addEventListener("touchmove", function (e) {
+        if (e.touches.length) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      svg.addEventListener("mouseleave", function () {
+        const hoverGroup = document.getElementById("hoverGroup");
+        if (hoverGroup) hoverGroup.style.display = "none";
+        tooltip.style.opacity = "0";
+      });
+
+      [elInitial, elMonthly, elRate, elYears].forEach(function (el) {
+        el.addEventListener("input", renderChart);
+      });
+      renderChart();
+      /* ----------------------------------------------------------------------
+         7. SIMULATORE COSTO DEL FINANZIAMENTO
+         ---------------------------------------------------------------------- */
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = function (id) { return document.getElementById(id); };
+      const fE2 = function (n) { return n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+      const fE0 = function (n) { return Math.round(n).toLocaleString("it-IT") + " €"; };
+      function tween(el, to, fmt) {
+        const from = Number(el.dataset.v) || 0;
+        el.dataset.v = to;
+        if (reduceMotion) { el.textContent = fmt(to); return; }
+        const t0 = performance.now();
+        (function step(t) {
+          const k = Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(from + (to - from) * e);
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      function readNum(id, min, max) {
+        let v = parseFloat(String($(id).value).replace(",", "."));
+        if (!isFinite(v)) v = min;
+        return Math.min(max, Math.max(min, v));
+      }
+
+      function renderLoan() {
+        const P = readNum("l-amt", 500, 1000000), tan = readNum("l-tan", 0, 40);
+        const n = Math.round(readNum("l-mon", 6, 360)), fee = readNum("l-fee", 0, P * 0.2);
+        const ins = readNum("l-ins", 0, 500), inc = readNum("l-inc", 0, 1000000);
+        const r = tan / 1200;
+        const pay = r ? (P * r) / (1 - Math.pow(1 + r, -n)) : P / n;
+
+        let bal = P, tI = 0;
+        const years = [];
+        for (let m = 1; m <= n; m++) {
+          const i = bal * r, c = pay - i;
+          bal -= c; tI += i;
+          const y = Math.ceil(m / 12) - 1;
+          const Y = years[y] || (years[y] = { y: y + 1, pay: 0, cap: 0, int: 0, sp: 0, bal: 0 });
+          Y.pay += pay + ins; Y.cap += c; Y.int += i; Y.sp += ins; Y.bal = Math.max(0, bal);
+        }
+        years[0].sp += fee; years[0].pay += fee;
+
+        const sp = fee + ins * n, tot = P + tI + sp, extra = tI + sp;
+        let lo = 0, hi = 1;
+        const net = P - fee, cf = pay + ins;
+        for (let k = 0; k < 80; k++) {
+          const x = (lo + hi) / 2;
+          if (cf * (1 - Math.pow(1 + x, -n)) / x > net) lo = x; else hi = x;
+        }
+        const taeg = (Math.pow(1 + lo, 12) - 1) * 100;
+
+        tween($("l-rata"), pay + ins, fE2);
+        tween($("l-int"), tI, fE0);
+        tween($("l-sp"), sp, fE0);
+        tween($("l-tot"), tot, fE0);
+        tween($("l-extra"), extra, fE0);
+
+        const C = 339.3, parts = [P, tI, sp];
+        let acc = 0;
+        parts.forEach(function (v, i) {
+          const f = v / tot, el = $("d" + i);
+          el.setAttribute("stroke-dasharray", (f * C).toFixed(1) + " " + C);
+          el.setAttribute("stroke-dashoffset", (-acc * C).toFixed(1));
+          acc += f;
+        });
+
+        let pill = "";
+        if (inc > 0) {
+          const q = ((pay + ins) / inc) * 100;
+          const cls = q <= 20 ? "ok" : q <= 33 ? "warn" : "bad";
+          const msg = q <= 20 ? "sostenibile" : q <= 33 ? "al limite: attenzione al budget" : "oltre il terzo del reddito: rischio alto";
+          pill = '<br><span class="pill ' + cls + '">La rata pesa il ' + q.toFixed(0) + "% del tuo netto – " + msg + "</span>";
+        }
+        $("l-verdict").innerHTML =
+          "Su <strong>" + fE0(P) + "</strong> ricevuti ne restituirai <strong>" + fE0(tot) + "</strong>: il prestito ti costa <strong>" +
+          fE0(extra) + "</strong> in più (" + ((extra / P) * 100).toFixed(1).replace(".", ",") + "%). Per ogni 100 € ottenuti ne restituisci <strong>" +
+          ((tot / P) * 100).toFixed(0) + " €</strong>. TAEG stimato: <strong>" + taeg.toFixed(2).replace(".", ",") + "%</strong>." + pill;
+
+        /* grafico a barre impilate per anno */
+        const W = 560, H = 250, pL = 58, pR = 16, pT = 16, pB = 28, pw = W - pL - pR, ph = H - pT - pB;
+        const maxV = Math.max.apply(null, years.map(function (y) { return y.cap + y.int + y.sp; })) * 1.1;
+        const slot = pw / years.length, bw = Math.min(46, slot * 0.7);
+        let g = "";
+        for (let i = 0; i <= 4; i++) {
+          const y = (pT + ph * (1 - i / 4)).toFixed(1);
+          g += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="rgba(255,255,255,0.12)"/>';
+          g += '<text x="' + (pL - 8) + '" y="' + y + '" fill="#CBD5E1" font-size="11" text-anchor="end" dominant-baseline="middle">' + fmtCompact((maxV * i) / 4) + "</text>";
+        }
+        const step = years.length > 15 ? 5 : years.length > 8 ? 2 : 1;
+        years.forEach(function (Y, i) {
+          const x = pL + slot * i + (slot - bw) / 2;
+          let yy = pT + ph;
+          const segs = [[Y.cap, "#22C55E"], [Y.int, "#FBBF24"], [Y.sp, "#38BDF8"]];
+          let s = '<g class="grow-bar" style="animation-delay:' + (i * 0.04).toFixed(2) + 's"><title>Anno ' + Y.y + " – capitale " + fE0(Y.cap) + ", interessi " + fE0(Y.int) + ", spese " + fE0(Y.sp) + "</title>";
+          segs.forEach(function (sg) {
+            const h = (sg[0] / maxV) * ph;
+            yy -= h;
+            if (h > 0.4) s += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + sg[1] + '"/>';
+          });
+          g += s + "</g>";
+          if (i % step === 0) g += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" fill="#CBD5E1" font-size="11" text-anchor="middle">' + Y.y + "°</text>";
+        });
+        $("loanSvg").innerHTML = g;
+
+        let rows = "";
+        years.forEach(function (Y) {
+          rows += "<tr><td>" + Y.y + "° anno</td><td>" + fE0(Y.pay) + "</td><td>" + fE0(Y.cap) + "</td><td>" + fE0(Y.int) + "</td><td>" + fE0(Y.sp) + "</td><td>" + fE0(Y.bal) + "</td></tr>";
+        });
+        rows += '<tr class="tot"><td>Totale</td><td>' + fE0(P + tI + sp) + "</td><td>" + fE0(P) + "</td><td>" + fE0(tI) + "</td><td>" + fE0(sp) + "</td><td>–</td></tr>";
+        $("l-body").innerHTML = rows;
+      }
+      ["l-amt", "l-tan", "l-mon", "l-fee", "l-ins", "l-inc"].forEach(function (id) { $(id).addEventListener("input", renderLoan); });
+      renderLoan();
+
+      /* ----------------------------------------------------------------------
+         8. GRAFICA DINAMICA: PROGRESSO, REVEAL, CONTATORI, MONETE, TILT HERO
+         ---------------------------------------------------------------------- */
+      const prog = $("progress");
+      window.addEventListener("scroll", function () {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+      }, { passive: true });
+
+      const revealEls = document.querySelectorAll(".glass-card, .stat-big, .section-head");
+      revealEls.forEach(function (el) { el.classList.add("rv"); });
+      const countEls = document.querySelectorAll("[data-count]");
+      function runCount(el) {
+        const to = Number(el.dataset.count), pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+        if (reduceMotion) { el.textContent = pre + to + suf; return; }
+        const t0 = performance.now();
+        (function step(t) {
+          const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = pre + Math.round(to * e) + suf;
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            el.classList.add("in");
+            setTimeout(function () { el.classList.remove("rv", "in"); }, 900);
+            const c = el.querySelector("[data-count]");
+            if (c) runCount(c);
+            io.unobserve(el);
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.remove("rv"); });
+        countEls.forEach(runCount);
+      }
+
+      /* tilt 3D della scena hero */
+      const heroVis = document.querySelector(".hero-visual");
+      if (heroVis && !reduceMotion) {
+        heroVis.addEventListener("mousemove", function (e) {
+          const b = heroVis.getBoundingClientRect();
+          const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+          heroVis.style.transform = "perspective(1000px) rotateX(" + (-y * 9).toFixed(1) + "deg) rotateY(" + (x * 11).toFixed(1) + "deg)";
+        });
+        heroVis.addEventListener("mouseleave", function () { heroVis.style.transform = ""; });
+      }
+
+    })();
+  </script>
+</body>
+</html>
