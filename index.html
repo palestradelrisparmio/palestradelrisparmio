@@ -483,6 +483,11 @@
       display: none !important;
     }
 
+    #percorso.anchor-visible,
+    #attrezzi.anchor-visible {
+      display: block !important;
+    }
+
     .home-pages {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1221,7 +1226,7 @@
     .path-card p, .glossary-card p, .transparency-note p { color: var(--muted); font-size: .9rem; }
     .text-link { display: inline-block; margin-top: 12px; color: var(--green-light); font: inherit; font-size: .88rem; font-weight: 800; text-align: left; }
     .text-link:hover { color: var(--gold); text-decoration: underline; }
-    .budget-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; padding: 26px; align-items: center; }
+    .budget-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; padding: 26px; align-items: center; scroll-margin-top: 86px; }
     .budget-intro h3, .transparency-note h3 { font-size: 1.25rem; margin-bottom: 8px; }
     .budget-intro > p:not(.sim-note) { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
     .budget-intro .num-field { margin-top: 6px; max-width: 260px; }
@@ -3034,6 +3039,20 @@
         });
         heroVis.addEventListener("mouseleave", function () { heroVis.style.transform = ""; });
       }
+
+      function revealHashSection() {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (!target) return;
+        const section = target.closest("#percorso, #attrezzi");
+        if (!section) return;
+        section.classList.add("anchor-visible");
+        requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        });
+      }
+
+      revealHashSection();
+      window.addEventListener("hashchange", revealHashSection);
 
     })();
   </script>
