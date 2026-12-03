@@ -478,6 +478,11 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-3d);
       isolation: isolate;
+      background: radial-gradient(circle at 75% 20%, rgba(34, 197, 94, .36), transparent 45%), linear-gradient(135deg, #123b45, #07172d);
+    }
+
+    .tool-preview:last-child {
+      background: radial-gradient(circle at 75% 20%, rgba(251, 191, 36, .34), transparent 45%), linear-gradient(135deg, #26354d, #07172d);
     }
 
     .tool-preview::after {
@@ -487,18 +492,6 @@
       background: linear-gradient(180deg, rgba(2, 12, 36, 0.04) 20%, rgba(2, 12, 36, 0.92) 100%);
       content: "";
     }
-
-    .tool-preview img {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .tool-preview:hover img { transform: scale(1.04); }
 
     .tool-preview-copy {
       position: relative;
@@ -1100,10 +1093,8 @@
       <nav class="nav-links" aria-label="Menu principale">
         <a href="#home">Home</a>
         <a href="#percorso">Percorso da zero</a>
-        <a href="#pilastri">I 3 Pilastri</a>
         <a href="#attrezzi">Attrezzi da Palestra</a>
         <a href="#articoli">Articoli</a>
-        <a href="#glossario">Glossario</a>
         <a href="#risorse">Risorse</a>
         <a href="#attrezzi" class="nav-cta">Inizia ora</a>
       </nav>
@@ -1120,10 +1111,8 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="#home">Home</a>
       <a href="#percorso">Percorso da zero</a>
-      <a href="#pilastri">I 3 Pilastri</a>
       <a href="#attrezzi">Attrezzi da Palestra</a>
       <a href="#articoli">Articoli</a>
-      <a href="#glossario">Glossario</a>
       <a href="#risorse">Risorse</a>
     </div>
   </header>
@@ -1308,7 +1297,7 @@
           <div class="budget-intro">
             <span class="section-eyebrow">Calcolatore semplice</span>
             <h3>Una prima fotografia del budget</h3>
-            <p>Inserisci il reddito netto mensile. La ripartizione 50/30/20 è solo un esempio di partenza: le necessità cambiano da persona a persona.</p>
+            <p>Con l'esempio preimpostato di 1.800 € netti al mese, la ripartizione 50/30/20 corrisponde a 900 € per le necessità, 540 € per i desideri e 360 € per risparmio e obiettivi. È solo un punto di partenza da adattare alla tua situazione.</p>
             <label class="sim-label" for="budget-income">Reddito netto mensile</label>
             <div class="num-field"><input type="number" id="budget-income" value="1800" min="0" max="1000000" step="50" inputmode="decimal" aria-describedby="budget-note" /><span>€</span></div>
             <p class="sim-note" id="budget-note">Calcolo indicativo, senza invio o salvataggio dei dati.</p>
@@ -1326,10 +1315,10 @@
          3. I 3 PILASTRI DELL'ALLENAMENTO FINANZIARIO
          ====================================================================== -->
     <div class="container">
-      <div class="stats-strip">
-        <div class="stat-big rv"><b data-count="20" data-suf="%">0</b><span>del netto da destinare al risparmio</span></div>
-        <div class="stat-big rv"><b data-count="6" data-pre="3–">0</b><span>mesi di spese per il fondo di emergenza</span></div>
-        <div class="stat-big rv"><b data-count="100" data-suf=" €">0</b><span>al mese bastano per iniziare a investire</span></div>
+      <div class="stats-strip" aria-label="Riferimenti orientativi, indipendenti dal calcolatore del budget">
+        <div class="stat-big"><b>20%</b><span>Quota orientativa del netto da destinare a risparmio e obiettivi</span></div>
+        <div class="stat-big"><b>3–6</b><span>Mesi di spese essenziali: obiettivo indicativo per il fondo di emergenza</span></div>
+        <div class="stat-big"><b>100 €</b><span>Anche questa cifra mensile può essere un inizio, se sostenibile per il tuo budget</span></div>
       </div>
     </div>
 
@@ -1396,7 +1385,6 @@
         </div>
         <div class="tools-showcase" aria-label="Scegli un simulatore">
           <a class="tool-preview" href="#simulatore">
-            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Pesi e attrezzatura per allenarsi in palestra" loading="lazy" />
             <div class="tool-preview-copy">
               <span class="tool-preview-label">Costanza e crescita</span>
               <h3>Simulatore di Piccoli Investimenti</h3>
@@ -1404,7 +1392,6 @@
             </div>
           </a>
           <a class="tool-preview" href="#finanziamento">
-            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Pianificazione di un budget con documenti e calcolatrice" loading="lazy" />
             <div class="tool-preview-copy">
               <span class="tool-preview-label">Controlla i costi</span>
               <h3>Simulatore del Finanziamento</h3>
@@ -1503,6 +1490,7 @@
           <span class="section-eyebrow">Secondo Attrezzo</span>
           <h2 class="section-title">Simulatore del Costo del Finanziamento</h2>
           <p class="section-desc">Inserisci importo, tasso e durata: scopri la rata, quanto paghi davvero in interessi e spese e come si distribuisce il costo anno per anno.</p>
+          <p class="sim-note">Esempio già impostato: 15.000 €, TAN 7,5%, 60 mesi, 200 € di istruttoria e 3 €/mese di costi accessori. Modifica i campi per aggiornare subito risultati e grafico.</p>
         </div>
 
         <div class="glass-card sim-card">
@@ -1540,10 +1528,10 @@
 
             <div class="sim-right">
               <div class="sim-summary two">
-                <div class="sim-stat positive"><div class="sim-stat-label">Rata mensile</div><div class="sim-stat-val" id="l-rata">–</div></div>
-                <div class="sim-stat gold"><div class="sim-stat-label">Interessi totali</div><div class="sim-stat-val" id="l-int">–</div></div>
-                <div class="sim-stat"><div class="sim-stat-label">Spese e costi accessori</div><div class="sim-stat-val" id="l-sp">–</div></div>
-                <div class="sim-stat red"><div class="sim-stat-label">Totale da restituire</div><div class="sim-stat-val" id="l-tot">–</div></div>
+                <div class="sim-stat positive"><div class="sim-stat-label">Rata mensile</div><div class="sim-stat-val" id="l-rata">303,57 €</div></div>
+                <div class="sim-stat gold"><div class="sim-stat-label">Interessi totali</div><div class="sim-stat-val" id="l-int">3.034 €</div></div>
+                <div class="sim-stat"><div class="sim-stat-label">Spese e costi accessori</div><div class="sim-stat-val" id="l-sp">380 €</div></div>
+                <div class="sim-stat red"><div class="sim-stat-label">Totale da restituire</div><div class="sim-stat-val" id="l-tot">18.414 €</div></div>
               </div>
 
               <div class="sim-chart-wrap">
@@ -1563,9 +1551,9 @@
                     <circle id="d1" cx="75" cy="75" r="54" stroke="#FBBF24" stroke-dasharray="0 339.3"/>
                     <circle id="d2" cx="75" cy="75" r="54" stroke="#38BDF8" stroke-dasharray="0 339.3"/>
                   </svg>
-                  <div class="donut-center"><b id="l-extra">–</b>costo extra</div>
+                  <div class="donut-center"><b id="l-extra">3.414 €</b>costo extra</div>
                 </div>
-                <div class="loan-verdict" id="l-verdict"></div>
+                <div class="loan-verdict" id="l-verdict">Nell'esempio, interessi e spese aggiungono 3.414 € all'importo ricevuto.</div>
               </div>
             </div>
           </div>
@@ -1591,8 +1579,14 @@
           <p class="section-desc">Guide approfondite con esempi numerici, errori da evitare e animazioni SVG per capire davvero come far lavorare i tuoi risparmi.</p>
         </div>
 
-        <!-- Griglia popolata dinamicamente da ARTICOLI_REDAZIONE -->
         <div class="articles-grid" id="articlesGrid"></div>
+        <noscript>
+          <div class="articles-grid">
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="risparmiare-o-investire.html">Risparmiare e investire non sono la stessa cosa</a></h3><p>Le basi per distinguere disponibilità, obiettivi e rischio.</p><a class="btn btn-primary btn-sm" href="risparmiare-o-investire.html">Leggi la guida →</a></div></article>
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Fondamenta</span></div><h3><a href="budget-e-debiti-costosi.html">Budget semplice e debiti costosi</a></h3><p>Organizza le uscite e valuta il costo complessivo delle rate.</p><a class="btn btn-primary btn-sm" href="budget-e-debiti-costosi.html">Leggi la guida →</a></div></article>
+            <article class="glass-card article-card"><div class="article-body"><div class="article-meta"><span class="article-cat">Sicurezza</span></div><h3><a href="fondo-emergenza.html">Il fondo di emergenza</a></h3><p>Come costruire una riserva accessibile per gli imprevisti.</p><a class="btn btn-primary btn-sm" href="fondo-emergenza.html">Leggi la guida →</a></div></article>
+          </div>
+        </noscript>
       </div>
     </section>
 
@@ -2462,17 +2456,6 @@
 
       const revealEls = document.querySelectorAll(".glass-card, .stat-big, .section-head");
       revealEls.forEach(function (el) { el.classList.add("rv"); });
-      const countEls = document.querySelectorAll("[data-count]");
-      function runCount(el) {
-        const to = Number(el.dataset.count), pre = el.dataset.pre || "", suf = el.dataset.suf || "";
-        if (reduceMotion) { el.textContent = pre + to + suf; return; }
-        const t0 = performance.now();
-        (function step(t) {
-          const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
-          el.textContent = pre + Math.round(to * e) + suf;
-          if (k < 1) requestAnimationFrame(step);
-        })(t0);
-      }
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
@@ -2480,15 +2463,12 @@
             const el = en.target;
             el.classList.add("in");
             setTimeout(function () { el.classList.remove("rv", "in"); }, 900);
-            const c = el.querySelector("[data-count]");
-            if (c) runCount(c);
             io.unobserve(el);
           });
         }, { threshold: 0.12 });
         revealEls.forEach(function (el) { io.observe(el); });
       } else {
         revealEls.forEach(function (el) { el.classList.remove("rv"); });
-        countEls.forEach(runCount);
       }
 
       /* tilt 3D della scena hero */
