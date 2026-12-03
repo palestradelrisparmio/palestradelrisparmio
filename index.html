@@ -3,9 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palestra del Risparmio – Educazione Finanziaria per Principianti</title>
-  <meta name="description" content="Guide, simulatori gratuiti e checklist per gestire lo stipendio, costruire il fondo di emergenza, investire con un PAC e capire quanto costa davvero un finanziamento." />
+  <title>Palestra del Risparmio | Educazione finanziaria</title>
+  <meta name="description" content="Finanza personale per principianti: guide su budget, fondo di emergenza, debiti e investimenti, con simulatori e risorse gratuite." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://palestradelrisparmio.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Palestra del Risparmio" />
+  <meta property="og:title" content="Palestra del Risparmio | Educazione finanziaria" />
+  <meta property="og:description" content="Finanza personale per principianti: guide semplici, simulatori gratuiti e risorse per gestire il budget e capire gli investimenti." />
+  <meta property="og:url" content="https://palestradelrisparmio.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Palestra del Risparmio | Educazione finanziaria" />
+  <meta name="twitter:description" content="Guide semplici e strumenti gratuiti per iniziare a gestire i tuoi soldi con più consapevolezza." />
   <meta name="theme-color" content="#020c24" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Palestra del Risparmio",
+      "url": "https://palestradelrisparmio.github.io/",
+      "inLanguage": "it-IT",
+      "description": "Educazione finanziaria per principianti con guide, simulatori e risorse gratuite."
+    }
+  </script>
   <style>
     /* ==========================================================================
        1. VARIABILI DI DESIGN & PALETTE 3D "PALESTRA DEL RISPARMIO"
@@ -766,6 +787,8 @@
       font-weight: 800;
       line-height: 1.3;
     }
+    .article-card h3 a:hover { color: var(--green-light); text-decoration: underline; text-underline-offset: 3px; }
+    .article-body > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .article-card p {
       font-size: 0.91rem;
@@ -995,6 +1018,38 @@
     .modal-art-content a { color: var(--green-light); text-decoration: underline; font-weight: 700; }
     .modal-art-content ol { padding-left: 22px; margin-bottom: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 7px; font-size: .95rem; }
 
+    .beginner-section { padding-top: 40px; }
+    .beginner-path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .path-card { display: flex; gap: 14px; padding: 20px; align-items: flex-start; }
+    .path-number { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(34,197,94,.16); color: var(--green-light); font-weight: 900; }
+    .path-card h3 { font-size: 1.02rem; line-height: 1.3; margin-bottom: 8px; }
+    .path-card p, .glossary-card p, .transparency-note p { color: var(--muted); font-size: .9rem; }
+    .text-link { display: inline-block; margin-top: 12px; color: var(--green-light); font: inherit; font-size: .88rem; font-weight: 800; text-align: left; }
+    .text-link:hover { color: var(--gold); text-decoration: underline; }
+    .budget-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; padding: 26px; align-items: center; }
+    .budget-intro h3, .transparency-note h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .budget-intro > p:not(.sim-note) { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+    .budget-intro .num-field { margin-top: 6px; max-width: 260px; }
+    .budget-results { display: grid; gap: 10px; }
+    .budget-results div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius-sm); background: rgba(255,255,255,.055); border: 1px solid var(--border); }
+    .budget-results span { color: var(--muted); font-size: .9rem; }
+    .budget-results strong { color: var(--green-light); font-size: 1.05rem; white-space: nowrap; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .glossary-card { padding: 20px; }
+    .glossary-card h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
+    .transparency-note { margin-top: 24px; padding: 22px 24px; }
+    .transparency-note p { max-width: 900px; }
+
+    @media (max-width: 980px) {
+      .beginner-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .beginner-path, .budget-card, .glossary-grid { grid-template-columns: 1fr; }
+      .budget-card { padding: 20px; gap: 18px; }
+      .budget-results div { align-items: flex-start; flex-direction: column; gap: 4px; }
+    }
+
     @media (max-width: 980px) { .stats-strip, .key-nums { grid-template-columns: 1fr; } .loan-extra { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
   </style>
@@ -1040,9 +1095,11 @@
 
       <nav class="nav-links" aria-label="Menu principale">
         <a href="#home">Home</a>
+        <a href="#percorso">Percorso da zero</a>
         <a href="#pilastri">I 3 Pilastri</a>
         <a href="#attrezzi">Attrezzi da Palestra</a>
         <a href="#articoli">Articoli</a>
+        <a href="#glossario">Glossario</a>
         <a href="#risorse">Risorse</a>
         <a href="#attrezzi" class="nav-cta">Inizia ora</a>
       </nav>
@@ -1058,9 +1115,11 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#home">Home</a>
+      <a href="#percorso">Percorso da zero</a>
       <a href="#pilastri">I 3 Pilastri</a>
       <a href="#attrezzi">Attrezzi da Palestra</a>
       <a href="#articoli">Articoli</a>
+      <a href="#glossario">Glossario</a>
       <a href="#risorse">Risorse</a>
     </div>
   </header>
@@ -1084,7 +1143,7 @@
             Palestra del Risparmio è il tuo spazio pratico per imparare a gestire lo stipendio, proteggere i tuoi soldi e costruire obiettivi finanziari, con guide semplici, esempi chiari e strumenti gratuiti pensati per chi parte da zero. Come per i muscoli, anche il benessere economico cresce con costanza: piccoli esercizi e versamenti regolari, ripetuti nel tempo, fanno la differenza.
           </p>
           <div class="hero-actions">
-            <a href="#simulatore" class="btn btn-primary">Prova il Simulatore</a>
+            <a href="#percorso" class="btn btn-primary">Inizia da zero</a>
             <a href="#articoli" class="btn btn-outline">Leggi gli Articoli</a>
           </div>
           <div class="hero-trust">
@@ -1199,6 +1258,66 @@
       </div>
     </section>
 
+    <section id="percorso" class="beginner-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Il tuo primo allenamento</span>
+          <h2 class="section-title">Da zero, un passo alla volta</h2>
+          <p class="section-desc">Segui queste tappe nell'ordine che ha senso per la tua situazione. Prima metti in ordine e proteggi le basi, poi valuta come far crescere i risparmi.</p>
+        </div>
+        <ol class="beginner-path">
+          <li class="glass-card path-card">
+            <span class="path-number">1</span>
+            <div>
+              <h3>Capisci dove vanno i soldi</h3>
+              <p>Parti dalle spese reali: una regola come 50/30/20 è una traccia da adattare, non un obbligo.</p>
+              <a href="#calcolatore-budget" class="text-link">Prova il calcolatore budget →</a>
+            </div>
+          </li>
+          <li class="glass-card path-card">
+            <span class="path-number">2</span>
+            <div>
+              <h3>Metti al sicuro il cuscinetto</h3>
+              <p>Stima le spese essenziali e costruisci una riserva accessibile per gli imprevisti.</p>
+              <a class="text-link" href="fondo-emergenza.html">Leggi: fondo di emergenza →</a>
+            </div>
+          </li>
+          <li class="glass-card path-card">
+            <span class="path-number">3</span>
+            <div>
+              <h3>Affronta i debiti costosi</h3>
+              <p>Prima di investire, guarda quanto interessi e spese pesano davvero sulle rate.</p>
+              <a href="#finanziamento" class="text-link">Calcola il costo del finanziamento →</a>
+            </div>
+          </li>
+          <li class="glass-card path-card">
+            <span class="path-number">4</span>
+            <div>
+              <h3>Impara a far crescere i risparmi</h3>
+              <p>Con obiettivi e tempi chiari, approfondisci rischio, costi e strumenti prima di decidere.</p>
+              <a href="#simulatore" class="text-link">Esplora la simulazione →</a>
+            </div>
+          </li>
+        </ol>
+
+        <div id="calcolatore-budget" class="glass-card budget-card">
+          <div class="budget-intro">
+            <span class="section-eyebrow">Calcolatore semplice</span>
+            <h3>Una prima fotografia del budget</h3>
+            <p>Inserisci il reddito netto mensile. La ripartizione 50/30/20 è solo un esempio di partenza: le necessità cambiano da persona a persona.</p>
+            <label class="sim-label" for="budget-income">Reddito netto mensile</label>
+            <div class="num-field"><input type="number" id="budget-income" value="1800" min="0" max="1000000" step="50" inputmode="decimal" aria-describedby="budget-note" /><span>€</span></div>
+            <p class="sim-note" id="budget-note">Calcolo indicativo, senza invio o salvataggio dei dati.</p>
+          </div>
+          <div class="budget-results" aria-live="polite" aria-atomic="true">
+            <div><span>Necessità · 50%</span><strong id="budget-needs">900 €</strong></div>
+            <div><span>Desideri · 30%</span><strong id="budget-wants">540 €</strong></div>
+            <div><span>Risparmio e obiettivi · 20%</span><strong id="budget-savings">360 €</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ======================================================================
          3. I 3 PILASTRI DELL'ALLENAMENTO FINANZIARIO
          ====================================================================== -->
@@ -1291,8 +1410,7 @@
         </div>
       </div>
 
-      <div id="simulatore" class="tool-subsection">
-      <div class="container">
+      <div id="simulatore" class="container tool-subsection">
         <div class="section-head">
           <span class="section-eyebrow">Attrezzo Interattivo</span>
           <h2 class="section-title">Simulatore di Piccoli Investimenti</h2>
@@ -1374,11 +1492,9 @@
           </div>
         </div>
       </div>
-      </div>
 
     <!-- SECONDO ATTREZZO: SIMULATORE DEL FINANZIAMENTO -->
-      <div id="finanziamento" class="tool-subsection">
-      <div class="container">
+      <div id="finanziamento" class="container tool-subsection">
         <div class="section-head">
           <span class="section-eyebrow">Secondo Attrezzo</span>
           <h2 class="section-title">Simulatore del Costo del Finanziamento</h2>
@@ -1459,7 +1575,6 @@
           <div class="sim-note">
             * Ammortamento "alla francese" (rata costante) con interessi mensili. Il TAEG è calcolato sul netto realmente ricevuto (importo meno istruttoria) includendo i costi mensili. Simulazione a scopo esclusivamente educativo: per le condizioni reali fai sempre riferimento al documento SECCI/IEBCC della banca.
           </div>
-        </div>
       </div>
       </div>
     </section>
@@ -1474,6 +1589,24 @@
 
         <!-- Griglia popolata dinamicamente da ARTICOLI_REDAZIONE -->
         <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <section id="glossario" class="glossary-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Parole semplici, esempi concreti</span>
+          <h2 class="section-title">Glossario senza gergo</h2>
+          <p class="section-desc">Non serve imparare tutto a memoria: ecco alcune parole che incontrerai spesso, tradotte in situazioni quotidiane.</p>
+        </div>
+        <div class="glossary-grid">
+          <article class="glass-card glossary-card"><h3>Inflazione</h3><p>I prezzi aumentano e con gli stessi 50 € il carrello della spesa può contenere meno cose. È una perdita di potere d'acquisto, non una commissione sul conto.</p></article>
+          <article class="glass-card glossary-card"><h3>Interesse composto</h3><p>È una palla di neve: gli interessi restano insieme al capitale e, nel tempo, possono generare a loro volta interessi. Vale anche per i debiti.</p></article>
+          <article class="glass-card glossary-card"><h3>Diversificazione</h3><p>Come non affidare tutta la spesa a un solo negozio: distribuire gli investimenti riduce la dipendenza da una singola azienda o area, ma non elimina il rischio.</p></article>
+          <article class="glass-card glossary-card"><h3>TER</h3><p>È una misura dei costi ricorrenti di un fondo o ETF, espressa in percentuale annua. Come una piccola trattenuta periodica, incide sul risultato nel tempo.</p></article>
+          <article class="glass-card glossary-card"><h3>Tasso fisso o variabile</h3><p>Come scegliere una rata che resta uguale o una bolletta che può cambiare: il tasso fisso non varia per contratto; quello variabile segue un indice e può salire o scendere.</p></article>
+          <article class="glass-card glossary-card"><h3>BTP ed ETF</h3><p>Un BTP è un titolo di Stato italiano; un ETF è un fondo negoziato in borsa, che può contenere molti strumenti. Sono prodotti diversi e nessuno è privo di rischi.</p></article>
+        </div>
       </div>
     </section>
 
@@ -1507,6 +1640,10 @@
             </div>
           </article>
         </div>
+        <aside class="glass-card transparency-note">
+          <h3>Trasparenza prima di tutto</h3>
+          <p>Il sito è indipendente e ha finalità educative: non vende prodotti finanziari e non offre raccomandazioni personalizzate. Gli esempi numerici sono ipotetici e servono a spiegare i concetti; non sono previsioni né promesse di rendimento. Quando confronti strumenti reali, verifica documenti, costi, rischi e condizioni aggiornate.</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -1722,25 +1859,84 @@
       /* PERSONALIZZA QUI: aggiungi o modifica gli articoli in questo array */
       const ARTICOLI_REDAZIONE = [
         {
+          id: "risparmiare-investire-inflazione",
+          url: "risparmiare-o-investire.html",
+          badge: "Fondamenta",
+          readTime: "5 min di lettura",
+          title: "Risparmiare e investire non sono la stessa cosa",
+          excerpt: "Mettere da parte protegge il presente; investire può aiutare a perseguire obiettivi lontani, accettando oscillazioni e possibili perdite.",
+          animType: "compound-wave",
+          keyIdea: "Il risparmio punta soprattutto a disponibilità e stabilità; l'investimento punta a obiettivi di lungo periodo e comporta rischi.",
+          commonMistake: "Investire denaro che potrebbe servire a breve o considerare il rendimento una certezza.",
+          todayAction: "Scrivi un obiettivo, quando ti serviranno quei soldi e quanto puoi lasciare da parte senza compromettere le spese essenziali.",
+          paragraphs: [
+            "Risparmiare e investire hanno scopi diversi. Il risparmio tiene una somma disponibile per spese previste o imprevisti; l'investimento espone il capitale a variazioni di valore nella speranza di un risultato nel tempo, senza garanzie.",
+            "L'inflazione è l'aumento generale dei prezzi. Per esempio, con un'inflazione ipotetica del 2% annuo, un paniere che oggi costa 1.000 € costerebbe circa 1.020 € tra un anno: i 1.000 € fermi sul conto comprerebbero un po' meno di quel paniere.",
+            "Questo non significa che investire sia adatto a tutti o che elimini l'inflazione: prima vengono le spese quotidiane, i debiti costosi e una riserva accessibile. L'orizzonte temporale e la capacità di tollerare perdite aiutano a capire quali scelte approfondire."
+          ]
+        },
+        {
+          id: "budget-debiti-costosi",
+          url: "budget-e-debiti-costosi.html",
+          badge: "Fondamenta",
+          readTime: "6 min di lettura",
+          title: "Budget semplice e debiti costosi",
+          excerpt: "Un modo pratico per vedere entrate e uscite, riconoscere le spese dimenticate e capire quanto incidono le rate.",
+          animType: "emergency-shield",
+          keyIdea: "Un budget utile è quello che riesci a mantenere: comincia osservando le uscite reali e includendo anche spese irregolari e rate.",
+          commonMistake: "Trattare la regola 50/30/20 come una formula obbligatoria o guardare solo la rata senza considerare il costo complessivo del debito.",
+          todayAction: "Dedica dieci minuti a controllare l'ultimo mese di movimenti e segna una spesa ricorrente o annuale che tendevi a dimenticare.",
+          paragraphs: [
+            "Per iniziare non servono tabelle infinite. Dividi le uscite in necessità (casa, bollette, cibo, trasporti), desideri e obiettivi (risparmio o rimborso dei debiti), poi confrontale con gli addebiti effettivi.",
+            "La regola 50/30/20 propone, come riferimento, di destinare il 50% del reddito netto alle necessità, il 30% ai desideri e il 20% a risparmio e obiettivi. È un punto di partenza: affitto, reddito e composizione familiare possono renderla irrealistica.",
+            "Carte revolving e finanziamenti possono avere costi elevati. Per confrontarli, guarda tasso, spese, durata e totale da restituire, non soltanto la rata pubblicizzata. Le condizioni effettive sono quelle indicate nei documenti contrattuali."
+          ]
+        },
+        {
+          id: "rischio-rendimento-diversificazione",
+          url: "rischio-e-diversificazione.html",
+          badge: "Prima di investire",
+          readTime: "6 min di lettura",
+          title: "Rischio e diversificazione, senza promesse",
+          excerpt: "Rischio non significa solo vedere il valore oscillare: conta anche la possibilità di perdere capitale e il tempo in cui potresti averne bisogno.",
+          animType: "pac-steps",
+          keyIdea: "Rendimenti più alti non sono garantiti: ogni investimento comporta rischi, che vanno compresi insieme a costi e orizzonte temporale.",
+          commonMistake: "Confondere un investimento diversificato con un investimento sicuro o pensare che un rendimento elevato sia certo.",
+          todayAction: "Prima di scegliere uno strumento, annota quando ti serviranno i soldi e quale perdita temporanea riusciresti a sostenere.",
+          paragraphs: [
+            "Il valore di un investimento può oscillare; in alcuni casi puoi perdere parte o tutto il capitale. Esistono anche rischi legati all'emittente, alla liquidità e alla possibilità di dover vendere in un momento sfavorevole.",
+            "Diversificare significa distribuire l'esposizione tra più strumenti, aziende, settori o aree geografiche, invece di dipendere da un solo titolo. Può ridurre il rischio concentrato, ma non annulla le perdite quando interi mercati scendono.",
+            "Prima di confrontare azioni, obbligazioni, fondi o ETF, considera l'obiettivo, l'orizzonte temporale, i costi e quanto puoi sopportare le oscillazioni. Diffida delle promesse di guadagno alto e sicuro."
+          ]
+        },
+        {
           id: "pac-spiegato-semplice",
+          url: "pac-piano-accumulo.html",
           badge: "Basi & PAC",
           readTime: "8 min di lettura",
           title: "Cos'è un PAC spiegato semplice",
           excerpt: "Scopri come funziona il metodo più usato dai principianti per investire piccole somme ogni mese senza dover indovinare il momento perfetto.",
           animType: "pac-steps",
+          keyIdea: "Un PAC investe una cifra a intervalli regolari: aiuta a creare un'abitudine, ma non garantisce guadagni né elimina i rischi.",
+          commonMistake: "Pensare che investire a rate garantisca un prezzo medio conveniente o protegga dalle perdite.",
+          todayAction: "Verifica prima che la cifra sia sostenibile e che il denaro non ti serva per le spese vicine o il fondo di emergenza.",
           paragraphs: [
             "Un <strong>PAC (Piano di Accumulo del Capitale)</strong> è semplicemente un modo ordinato e automatico per investire una piccola cifra a intervalli regolari — di solito ogni mese — invece di mettere tutto in una volta sola.",
             "Il grande vantaggio per chi parte da zero è che non devi preoccuparti di azzeccare il momento perfetto in cui i mercati sono bassi: il versamento parte da solo, mese dopo mese, trasformando l'abitudine in metodo.",
-            "Quando le quotazioni scendono, con la stessa quota mensile acquisti più unità 'a sconto'; quando salgono, il valore complessivo delle quote già accumulate cresce. Con il tempo questo meccanismo aiuta a smussare l'emotività e a costruire costanza."
+            "Quando il prezzo scende, con la stessa quota mensile acquisti più unità; questo non significa necessariamente che siano convenienti. Quando sale, cresce il valore delle quote già possedute. Il piano può aiutare a costruire costanza, ma non evita le perdite."
           ]
         },
         {
           id: "pac-interesse-composto",
+          url: "interesse-composto.html",
           badge: "Crescita & Futuro",
           readTime: "9 min di lettura",
           title: "Il PAC e la magia dell'interesse composto",
-          excerpt: "Perché iniziare presto con 100 € al mese batte versare cifre molto più alte tardi: i numeri concreti dell'effetto palla di neve.",
+          excerpt: "Come il tempo può aiutare i risparmi a crescere: un esempio ipotetico con 100 € al mese e l'effetto palla di neve.",
           animType: "compound-wave",
+          keyIdea: "Con l'interesse composto i rendimenti restano investiti e possono generare ulteriori rendimenti, ma i risultati reali non sono costanti né garantiti.",
+          commonMistake: "Usare proiezioni ipotetiche come se fossero previsioni certe o ignorare inflazione, imposte e costi.",
+          todayAction: "Prova il simulatore cambiando durata e rendimento ipotetico, poi ricorda che il risultato non è una previsione.",
           paragraphs: [
             "L'<strong>interesse composto</strong> entra in gioco quando i guadagni generati dal tuo capitale non vengono prelevati, ma restano investiti e iniziano a produrre a loro volta nuovi rendimenti.",
             "Abbinato a un PAC mensile, crea un effetto 'palla di neve': all'inizio la differenza rispetto al semplice risparmio sul conto sembra contenuta, ma col passare degli anni la curva accelera perché gli interessi lavorano su una base sempre più ampia.",
@@ -1749,11 +1945,15 @@
         },
         {
           id: "fondo-emergenza-scudo",
+          url: "fondo-emergenza.html",
           badge: "Sicurezza",
           readTime: "8 min di lettura",
           title: "Il fondo di emergenza: il tuo scudo anti-imprevisti",
           excerpt: "Perché mettere da parte 3–6 mesi di spese essenziali viene prima di qualsiasi investimento e ti protegge da debiti e decisioni affrettate.",
           animType: "emergency-shield",
+          keyIdea: "Il fondo di emergenza è una riserva liquida per imprevisti: costruiscila in base alle spese essenziali e alla tua situazione.",
+          commonMistake: "Investire la riserva in strumenti che possono perdere valore o non essere disponibili quando serve.",
+          todayAction: "Somma le spese essenziali di un mese e scegli un primo obiettivo di riserva raggiungibile.",
           paragraphs: [
             "Prima di pensare a far crescere i risparmi nel lungo periodo, serve una base solida: il <strong>fondo di emergenza</strong> è una riserva di liquidità facilmente accessibile pensata solo per imprevisti reali, come una riparazione urgente, una spesa medica o un cambio di lavoro.",
             "Una regola pratica per chi inizia è puntare a coprire tra <strong>3 e 6 mesi di spese essenziali</strong> (affitto/mutuo, bollette, spesa alimentare, trasporti), costruendola a piccoli passi ogni mese.",
@@ -1792,7 +1992,7 @@
           </ul>
           <h4>Gli errori più comuni</h4>
           <ul>
-            <li>Interrompere il piano quando i mercati scendono: è proprio lì che il PAC compra a sconto.</li>
+            <li>Credere che comprare a un prezzo più basso significhi sempre comprare a sconto o che il PAC eviti le perdite.</li>
             <li>Ignorare commissioni e costi annui: su orizzonti lunghi pesano molto.</li>
             <li>Scegliere strumenti troppo concentrati o che non si capiscono.</li>
             <li>Versare cifre che mettono sotto pressione il budget mensile.</li>
@@ -1855,9 +2055,22 @@
           .map(function (p) { return "<p>" + p + "</p>"; })
           .join("");
         return (
+          '<div class="highlight-box"><strong>In breve:</strong> ' + art.keyIdea + "</div>" +
           paras + (EXTRA[art.id] || "") +
+          "<h4>L'errore comune da evitare</h4><p>" + art.commonMistake + "</p>" +
+          '<div class="highlight-box"><strong>Cosa fare oggi in 10 minuti:</strong> ' + art.todayAction + "</div>" +
           '<div class="highlight-box"><strong>Promemoria educativo:</strong> i contenuti de La Palestra del Risparmio hanno scopo formativo e non costituiscono consulenza finanziaria personalizzata.</div>'
         );
+      }
+
+      function openArticle(art) {
+        if (!art) return;
+        readModalCat.textContent = art.badge;
+        readModalTime.textContent = art.readTime || "3 min di lettura";
+        readModalTitle.textContent = art.title;
+        readModalVisual.innerHTML = renderArticleAnim(art.animType);
+        readModalContent.innerHTML = buildArticleHtml(art);
+        readModal.classList.add("open");
       }
 
       function renderArticles() {
@@ -1872,10 +2085,11 @@
                 <span class="article-cat">${art.badge}</span>
                 <span>${art.readTime || "3 min di lettura"}</span>
               </div>
-              <h3>${art.title}</h3>
+              <h3><a href="${art.url}">${art.title}</a></h3>
               <p>${art.excerpt}</p>
               <div>
-                <button class="btn btn-primary btn-sm" data-read-idx="${index}">Leggi l'articolo →</button>
+                <a class="btn btn-primary btn-sm" href="${art.url}">Leggi la guida completa →</a>
+                <button class="btn btn-outline btn-sm" data-read-idx="${index}">Anteprima</button>
               </div>
             </div>
           `;
@@ -1886,18 +2100,34 @@
         articlesGrid.querySelectorAll("[data-read-idx]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const art = ARTICOLI_REDAZIONE[Number(btn.getAttribute("data-read-idx"))];
-            if (!art) return;
-            readModalCat.textContent = art.badge;
-            readModalTime.textContent = art.readTime || "3 min di lettura";
-            readModalTitle.textContent = art.title;
-            readModalVisual.innerHTML = renderArticleAnim(art.animType);
-            readModalContent.innerHTML = buildArticleHtml(art);
-            readModal.classList.add("open");
+            openArticle(art);
           });
         });
       }
 
       renderArticles();
+      document.querySelectorAll("[data-open-article]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const articleId = btn.getAttribute("data-open-article");
+          openArticle(ARTICOLI_REDAZIONE.find(function (art) { return art.id === articleId; }));
+        });
+      });
+
+      const budgetIncome = document.getElementById("budget-income");
+      const budgetFormatter = new Intl.NumberFormat("it-IT", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0
+      });
+      function renderBudget() {
+        const income = parseFloat(String(budgetIncome.value).replace(",", "."));
+        const netIncome = Number.isFinite(income) ? Math.min(1000000, Math.max(0, income)) : 0;
+        document.getElementById("budget-needs").textContent = budgetFormatter.format(netIncome * 0.5);
+        document.getElementById("budget-wants").textContent = budgetFormatter.format(netIncome * 0.3);
+        document.getElementById("budget-savings").textContent = budgetFormatter.format(netIncome * 0.2);
+      }
+      budgetIncome.addEventListener("input", renderBudget);
+      renderBudget();
 
       document.getElementById("closeReadModal").addEventListener("click", function () {
         readModal.classList.remove("open");
