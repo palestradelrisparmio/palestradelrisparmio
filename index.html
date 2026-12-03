@@ -497,6 +497,17 @@
       text-align: left;
     }
 
+    .home-page-card svg {
+      display: block;
+      width: 70px;
+      height: 52px;
+      margin: 0 0 14px;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .home-page-card:nth-child(even) svg { animation-delay: -2.25s; }
+    .home-page-card:hover svg { animation-duration: 2.6s; }
+
     .home-page-card span {
       display: block;
       margin-bottom: 10px;
@@ -1556,21 +1567,25 @@
 
         <div class="home-pages" aria-label="Esplora il sito">
           <a class="glass-card home-page-card" href="percorso-da-zero.html">
+            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#route"></use></svg>
             <span>Parti da qui</span>
             <h3>Percorso da zero</h3>
             <p>Le tappe in sequenza per mettere ordine alle tue finanze.</p>
           </a>
           <a class="glass-card home-page-card" href="attrezzi.html">
+            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#tools"></use></svg>
             <span>Metti alla prova</span>
             <h3>Attrezzi da Palestra</h3>
             <p>Simulazioni per capire crescita, tassi e costo delle rate.</p>
           </a>
           <a class="glass-card home-page-card" href="articoli.html">
+            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#articles"></use></svg>
             <span>Approfondisci</span>
             <h3>Articoli della redazione</h3>
             <p>Guide semplici su budget, rischio, PAC e interesse composto.</p>
           </a>
           <a class="glass-card home-page-card" href="risorse.html">
+            <svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><use href="illustrazioni.svg#resources"></use></svg>
             <span>Inizia subito</span>
             <h3>Risorse gratuite</h3>
             <p>Checklist, PDF ed Excel pronti da usare nel tuo mese.</p>

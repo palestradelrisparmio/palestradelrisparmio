@@ -98,6 +98,27 @@ h3 { font-size: 1.1rem; }
   border-radius: 12px;
   background: rgba(11, 28, 52, .9);
 }
+.card-illustration {
+  display: grid;
+  place-items: center;
+  height: 118px;
+  margin: -4px 0 14px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at center, rgba(34, 197, 94, .12), transparent 70%);
+}
+.card-illustration svg {
+  width: min(100%, 190px);
+  height: 100%;
+  overflow: visible;
+  animation: illustration-float 4s ease-in-out infinite;
+}
+.page-card:nth-child(even) .card-illustration svg { animation-delay: -2s; }
+.page-card:hover .card-illustration svg { animation-duration: 2.4s; }
+@keyframes illustration-float {
+  0%, 100% { transform: translateY(2px) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
 .page-card h2, .page-card h3 { margin-top: 0; }
 .page-card p:last-child { margin-bottom: 0; }
 .button-link {
@@ -120,4 +141,5 @@ h3 { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .card-illustration svg { animation: none; }
 }
