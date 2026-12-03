@@ -71,6 +71,34 @@ h3 { font-size: 1.1rem; }
   border-radius: 12px;
   background: rgba(255, 255, 255, .06);
 }
+.table-scroll {
+  max-width: 100%;
+  margin-block: 20px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.table-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.table-scroll table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.table-scroll caption {
+  padding: 12px;
+  color: var(--muted);
+  text-align: left;
+}
+.table-scroll th, .table-scroll td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.table-scroll thead th { background: rgba(255, 255, 255, .08); }
+.table-scroll tbody th { color: var(--muted); }
 .related { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); }
 .related ul { padding-left: 22px; }
 .disclaimer { color: var(--muted); font-size: .88rem; }
