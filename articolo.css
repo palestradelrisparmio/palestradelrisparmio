@@ -75,7 +75,11 @@ h3 { font-size: 1.1rem; }
 .related ul { padding-left: 22px; }
 .disclaimer { color: var(--muted); font-size: .88rem; }
 .site-footer { border-top: 1px solid var(--border); border-bottom: 0; }
-.site-footer-inner { padding-block: 22px; }
+.site-footer-inner { display: grid; gap: 12px; padding-block: 22px; }
+.footer-about h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.footer-about p, .site-footer-inner > p { margin: 0; }
+.footer-about p { color: var(--muted); }
+.contact { font-weight: 700; }
 @media (max-width: 520px) {
   .site-header-inner, .site-footer-inner, .article { width: min(100% - 24px, 780px); }
   .article { padding-top: 26px; }

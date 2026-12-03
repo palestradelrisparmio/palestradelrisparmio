@@ -836,6 +836,10 @@
       color: var(--muted);
       opacity: 0.9;
     }
+    .footer-about { max-width: 780px; }
+    .footer-about h2 { font-size: 1.08rem; margin-bottom: 4px; }
+    .footer-about p { color: var(--muted); font-size: .88rem; }
+    .footer-about a { color: var(--green-light); text-decoration: underline; }
 
     /* ==========================================================================
        12. MODALE LETTURA ARTICOLO COMPLETO
@@ -1656,7 +1660,12 @@
       <div class="brand">
         <span>Palestra del <span class="brand-accent">Risparmio</span> © 2026</span>
       </div>
-      <p>Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
+      <section class="footer-about" aria-labelledby="footer-about-title">
+        <h2 id="footer-about-title">Chi siamo</h2>
+        <p>Palestra del Risparmio è un progetto di educazione finanziaria per chi vuole capire meglio budget, risparmio e investimenti. Usiamo guide ed esempi didattici, senza vendere prodotti finanziari né offrire raccomandazioni personalizzate.</p>
+        <p><a href="chi-siamo.html">Scopri il progetto</a></p>
+      </section>
+      <p class="contact">Contatti: <a href="mailto:palestradelrisparmio@proton.me">palestradelrisparmio@proton.me</a></p>
       <p class="footer-disclaimer">
         <strong>Disclaimer educativo e informativo:</strong> Tutti i contenuti pubblicati su Palestra del Risparmio (articoli, animazioni, simulatore interattivo e risorse scaricabili) hanno esclusivamente scopo informativo ed educativo. Non costituiscono in alcun modo consulenza finanziaria, fiscale, legale o di investimento personalizzata, né sollecitazione al pubblico risparmio. Prima di prendere qualsiasi decisione finanziaria, valuta sempre la tua situazione personale o rivolgiti a un professionista abilitato.
       </p>
