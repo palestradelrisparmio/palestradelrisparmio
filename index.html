@@ -432,6 +432,88 @@
       margin-top: 40px;
     }
 
+    .mission-section {
+      padding: 56px 0 24px;
+      text-align: center;
+    }
+
+    .mission-card {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .mission-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+    }
+
+    .mission-copy {
+      padding: 34px;
+    }
+
+    .mission-card h2 {
+      max-width: 700px;
+      margin: 10px 0 14px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .mission-card p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    #percorso,
+    #pilastri,
+    #attrezzi,
+    #articoli,
+    #glossario,
+    #risorse,
+    .stats-strip {
+      display: none !important;
+    }
+
+    .home-pages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .home-page-card {
+      display: block;
+      min-height: 180px;
+      padding: 22px;
+      text-align: left;
+    }
+
+    .home-page-card span {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .home-page-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    .home-page-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     .comparison-card {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -949,12 +1031,21 @@
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
       section { padding: 48px 0; }
+      .mission-section { padding: 36px 0 8px; }
+      .mission-card { grid-template-columns: 1fr; }
+      .mission-card img { height: 220px; min-height: 0; }
+      .mission-copy { padding: 24px 20px; }
+      .home-pages { grid-template-columns: 1fr 1fr; }
       .sim-summary { grid-template-columns: 1fr; }
       .sim-card, .modal-dialog { padding: 18px; }
       .hero-comparison { grid-template-columns: 1fr; margin-top: 28px; }
       .comparison-card { grid-template-columns: 1fr; }
       .comparison-card img { height: 190px; min-height: 0; }
       .tools-showcase { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .home-pages { grid-template-columns: 1fr; }
     }
 
     /* ==========================================================================
@@ -1248,6 +1339,43 @@
             <p>Un budget sostenibile, un fondo di emergenza e piccoli accantonamenti regolari sono gli esercizi finanziari di ogni mese. Con disciplina e tempo, le abitudini solide aiutano a raggiungere i tuoi obiettivi.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="mission-section" aria-labelledby="mission-title">
+      <div class="container">
+        <article class="glass-card mission-card">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=960&amp;q=85" alt="Una persona organizza documenti finanziari e budget" loading="lazy" />
+          <div class="mission-copy">
+            <span class="section-eyebrow">La nostra missione</span>
+            <h2 id="mission-title">Rendere la finanza personale comprensibile, concreta e accessibile</h2>
+            <p>Palestra del Risparmio nasce per aiutare chi parte da zero a leggere il proprio budget, costruire protezione dagli imprevisti, ridurre i debiti costosi e prendere decisioni sugli investimenti con maggiore consapevolezza.</p>
+            <p>Usiamo esempi pratici, linguaggio semplice e strumenti didattici: nessuna formula segreta, nessuna promessa di rendimento e nessuna vendita di prodotti finanziari.</p>
+          </div>
+        </article>
+
+        <div class="home-pages" aria-label="Esplora il sito">
+          <a class="glass-card home-page-card" href="percorso-da-zero.html">
+            <span>Parti da qui</span>
+            <h3>Percorso da zero</h3>
+            <p>Le tappe in sequenza per mettere ordine alle tue finanze.</p>
+          </a>
+          <a class="glass-card home-page-card" href="attrezzi.html">
+            <span>Metti alla prova</span>
+            <h3>Attrezzi da Palestra</h3>
+            <p>Simulazioni per capire crescita, tassi e costo delle rate.</p>
+          </a>
+          <a class="glass-card home-page-card" href="articoli.html">
+            <span>Approfondisci</span>
+            <h3>Articoli della redazione</h3>
+            <p>Guide semplici su budget, rischio, PAC e interesse composto.</p>
+          </a>
+          <a class="glass-card home-page-card" href="risorse.html">
+            <span>Inizia subito</span>
+            <h3>Risorse gratuite</h3>
+            <p>Checklist, PDF ed Excel pronti da usare nel tuo mese.</p>
+          </a>
+        </div>
       </div>
     </section>
 
